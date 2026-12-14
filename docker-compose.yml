@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: tienda-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tienda
+      POSTGRES_USER: tienda
+      POSTGRES_PASSWORD: tienda
+    ports:
+      - "5432:5432"
+    volumes:
+      - tienda_pgdata:/var/lib/postgresql/data
+
+volumes:
+  tienda_pgdata:

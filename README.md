@@ -11,7 +11,7 @@ la autenticacion y el panel de administracion.
 | Lenguaje | PHP 8.1 | Java 17 |
 | Framework | Symfony 6.4 | Spring Boot 3.5.16 |
 | Vistas | Twig | Thymeleaf |
-| Persistencia | Doctrine ORM + MySQL | Spring Data JPA + H2 |
+| Persistencia | Doctrine ORM + MySQL | Spring Data JPA + PostgreSQL |
 | Seguridad | Symfony Security | Spring Security |
 | Panel admin | EasyAdmin | Controladores + vistas propias |
 | Build | Composer | Maven (wrapper incluido) |
@@ -38,13 +38,24 @@ la autenticacion y el panel de administracion.
 
 - Java 17 o superior.
 - No hace falta instalar Maven: el proyecto incluye `mvnw` / `mvnw.cmd`.
-- No hace falta base de datos: se usa H2 en fichero (`./data/tienda.mv.db`).
+- PostgreSQL 14 o superior (o Docker para levantar el contenedor incluido).
 
 ## Como ejecutar
 
-```bash
-./mvnw spring-boot:run
-```
+1. Levanta PostgreSQL. La forma mas rapida es con el `docker-compose.yml` incluido:
+
+   ```bash
+   docker compose up -d
+   ```
+
+   Tambien puedes usar un PostgreSQL ya instalado y crear la base de datos a mano
+   (ver el apartado [Base de datos](#base-de-datos)).
+
+2. Arranca la aplicacion:
+
+   ```bash
+   ./mvnw spring-boot:run
+   ```
 
 En Windows:
 
@@ -58,7 +69,6 @@ La aplicacion queda disponible en:
 - Login: <http://localhost:8080/login>
 - Registro: <http://localhost:8080/register>
 - Panel admin: <http://localhost:8080/admin>
-- Consola H2: <http://localhost:8080/h2-console> (JDBC URL: `jdbc:h2:file:./data/tienda`)
 
 Para generar el jar ejecutable:
 
@@ -81,6 +91,7 @@ Se crean automaticamente si la tabla de usuarios esta vacia.
 ```
 Spring-Boot-tienda/
 ├── pom.xml
+├── docker-compose.yml   # PostgreSQL 17 listo para usar
 ├── mvnw / mvnw.cmd
 ├── src/main/java/com/carcasbla/tienda/
 │   ├── TiendaApplication.java
@@ -120,18 +131,45 @@ Spring-Boot-tienda/
 
 ## Base de datos
 
-Por defecto se usa H2 en fichero, sin configuracion adicional. Para usar MySQL o
-MariaDB, edita `src/main/resources/application.properties` y sustituye las propiedades
-de H2 por las de MySQL (hay un ejemplo comentado). Tambien necesitaras anadir el
-driver en `pom.xml`:
+La aplicacion usa **PostgreSQL**. La configuracion por defecto esta en
+`src/main/resources/application.properties`:
 
-```xml
-<dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-    <scope>runtime</scope>
-</dependency>
+| Propiedad | Valor por defecto |
+|-----------|-------------------|
+| URL | `jdbc:postgresql://localhost:5432/tienda` |
+| Usuario | `tienda` |
+| Contrasena | `tienda` |
+
+Se pueden cambiar con las variables de entorno `DB_URL`, `DB_USER` y `DB_PASSWORD`:
+
+```bash
+DB_URL=jdbc:postgresql://otro-host:5432/tienda DB_USER=usuario DB_PASSWORD=clave ./mvnw spring-boot:run
 ```
+
+### Opcion 1: Docker (recomendada)
+
+El `docker-compose.yml` incluido crea la base de datos `tienda`, el usuario
+`tienda` y la contrasena `tienda`:
+
+```bash
+docker compose up -d
+```
+
+### Opcion 2: PostgreSQL instalado
+
+Crea el usuario y la base de datos:
+
+```sql
+CREATE USER tienda WITH PASSWORD 'tienda';
+CREATE DATABASE tienda OWNER tienda;
+```
+
+Hibernate (`spring.jpa.hibernate.ddl-auto=update`) crea las tablas automaticamente
+y `DataSeeder` inserta los productos, el equipo y los usuarios de ejemplo la primera
+vez que arranca la aplicacion.
+
+> H2 solo se usa en los tests automatizados (base de datos en memoria), por lo que
+> `./mvnw test` no necesita un PostgreSQL en marcha.
 
 ## Imagenes
 
@@ -147,4 +185,5 @@ driver en `pom.xml`:
 ```
 
 Incluyen la carga del contexto, la pagina de inicio, la pagina de productos, la API,
-el flujo del carrito y la proteccion del panel de administracion.
+el flujo del carrito y la proteccion del panel de administracion. Los tests usan H2
+en memoria, no PostgreSQL.
