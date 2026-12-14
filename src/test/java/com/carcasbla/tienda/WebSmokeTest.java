@@ -145,6 +145,19 @@ class WebSmokeTest {
                 .andExpect(content().string(containsString(saved.getOrderRef())))
                 .andExpect(content().string(containsString("user@tienda.com")));
 
+        mockMvc.perform(get("/admin/orders")
+                        .with(user("admin@tienda.com").roles("ADMIN"))
+                        .param("email", "user@tienda.com")
+                        .param("date", saved.getCreatedAt().toLocalDate().toString()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(saved.getOrderRef())));
+
+        mockMvc.perform(get("/admin/orders")
+                        .with(user("admin@tienda.com").roles("ADMIN"))
+                        .param("email", "noexiste@tienda.com"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(saved.getOrderRef()))));
+
         mockMvc.perform(post("/admin/orders/" + saved.getId() + "/status")
                         .with(user("admin@tienda.com").roles("ADMIN"))
                         .with(csrf())

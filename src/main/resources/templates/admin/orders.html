@@ -6,18 +6,43 @@
 </head>
 <body>
 <main class="container-fluid px-4 py-4">
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
         <h2 class="mb-0">Pedidos</h2>
         <p class="text-muted mb-0">Listado de compras realizadas y gestión de su estado.</p>
     </div>
+    <span class="badge bg-dark fs-6" th:text="|${#lists.size(orders)} pedidos|">0 pedidos</span>
 </div>
 
 <div class="alert alert-success" th:if="${message}" th:text="${message}">Estado actualizado</div>
 
+<div class="card p-3 mb-4">
+    <form th:action="@{/admin/orders}" method="get" class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label for="orderEmailInput" class="form-label small text-muted mb-1">Buscar por correo</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" id="orderEmailInput" name="email" class="form-control"
+                       th:value="${email}" placeholder="Ej. user@tienda.com...">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label for="orderDateInput" class="form-label small text-muted mb-1">Fecha</label>
+            <input type="date" id="orderDateInput" name="date" class="form-control"
+                   th:value="${date}">
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">
+                <i class="bi bi-funnel"></i> Filtrar
+            </button>
+            <a th:href="@{/admin/orders}" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+    </form>
+</div>
+
 <div class="card">
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0" id="ordersTable">
             <thead>
             <tr>
                 <th>Referencia</th>
@@ -30,7 +55,9 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="order : ${orders}">
+            <tr th:each="order : ${orders}" class="order-row"
+                th:attr="data-email=${#strings.toLowerCase(order.customerEmail + (order.user != null ? ' ' + order.user.email : ''))},
+                         data-date=${#temporals.format(order.createdAt, 'yyyy-MM-dd')}">
                 <td class="fw-bold" th:text="${order.orderRef}">PET-000000</td>
                 <td class="text-muted small"
                     th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">14/12/2026 08:30</td>
@@ -58,8 +85,8 @@
                                           (${order.status.name() == 'CANCELADO'} ? 'bg-danger' : 'bg-warning text-dark')))"
                           th:text="${order.status.label}">Pendiente</span>
                 </td>
-                <td class="text-end">
-                    <form class="d-inline-flex align-items-center gap-2"
+                <td class="text-end text-nowrap">
+                    <form class="d-inline-flex align-items-center gap-2 flex-nowrap"
                           th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post">
                         <select name="status" class="form-select form-select-sm" style="width: auto;">
                             <option th:each="st : ${statuses}"
@@ -71,13 +98,46 @@
                     </form>
                 </td>
             </tr>
-            <tr th:if="${#lists.isEmpty(orders)}">
-                <td colspan="7" class="text-center text-muted py-5">Todavía no hay pedidos registrados.</td>
+            <tr id="ordersEmptyRow" th:classappend="${!#lists.isEmpty(orders)} ? 'd-none'">
+                <td colspan="7" class="text-center text-muted py-5">No hay pedidos que coincidan con el filtro.</td>
             </tr>
             </tbody>
         </table>
     </div>
 </div>
+
+<script>
+    (function () {
+        var emailInput = document.getElementById('orderEmailInput');
+        var dateInput = document.getElementById('orderDateInput');
+        var rows = document.querySelectorAll('#ordersTable tbody tr.order-row');
+        var emptyRow = document.getElementById('ordersEmptyRow');
+
+        function applyLiveFilter() {
+            if (!rows.length) return;
+            var emailQuery = (emailInput.value || '').trim().toLowerCase();
+            var dateQuery = dateInput.value || '';
+            var visible = 0;
+
+            rows.forEach(function (row) {
+                var email = row.getAttribute('data-email') || '';
+                var date = row.getAttribute('data-date') || '';
+                var matchesEmail = !emailQuery || email.indexOf(emailQuery) !== -1;
+                var matchesDate = !dateQuery || date === dateQuery;
+                var show = matchesEmail && matchesDate;
+                row.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+
+            if (emptyRow) {
+                emptyRow.classList.toggle('d-none', visible > 0);
+            }
+        }
+
+        if (emailInput) emailInput.addEventListener('input', applyLiveFilter);
+        if (dateInput) dateInput.addEventListener('change', applyLiveFilter);
+    })();
+</script>
 </main>
 </body>
 </html>

@@ -20,9 +20,18 @@
         }
     }
 
+    function pulseCartBadge() {
+        const $badge = $("#cart-total-badge");
+        $badge.removeClass("is-pop");
+        if ($badge.length) {
+            void $badge.get(0).offsetWidth;
+            $badge.addClass("is-pop");
+        }
+    }
+
     const infoProduct = $("#infoProduct");
 
-    $("a.open-info-product").click(function (event) {
+    $(document).on("click", "a.open-info-product", function (event) {
         event.preventDefault();
         const id = $(this).attr('data-id');
         const href = `/api/productos/${id}`;
@@ -48,9 +57,10 @@
     const cartModal = $("#cart-modal");
     let currentCartProductId = null;
 
-    $("a.add-to-cart").click(function (event) {
+    $(document).on("click", "a.add-to-cart", function (event) {
         event.preventDefault();
-        const id = $(this).attr('data-id');
+        const $btn = $(this);
+        const id = $btn.attr('data-id');
         currentCartProductId = id;
 
         const formData = new FormData();
@@ -71,6 +81,15 @@
             $(cartModal).find("#cartModalQuantity").val(data.quantity);
 
             $("#cart-total-badge").text(data.totalItems);
+            pulseCartBadge();
+
+            if (!$btn.data('original-html')) {
+                $btn.data('original-html', $btn.html());
+            }
+            $btn.addClass('is-added').html('<i class="bi bi-check2"></i> Añadido');
+            window.setTimeout(function () {
+                $btn.removeClass('is-added').html($btn.data('original-html'));
+            }, 1200);
 
             showModal(cartModal);
         })
@@ -97,6 +116,7 @@
         .then(response => response.json())
         .then(data => {
             $("#cart-total-badge").text(data.totalItems);
+            pulseCartBadge();
             hideModal(cartModal);
         })
         .catch(error => console.error('Error al actualizar:', error));
@@ -106,7 +126,7 @@
         return Number(value || 0).toFixed(2).replace('.', ',') + ' \u20AC';
     }
 
-    $(".cart-item-qty").on('change', function () {
+    $(document).on("change", ".cart-item-qty", function () {
         const $input = $(this);
         const id = $input.data('id');
         let quantity = parseInt($input.val(), 10);
@@ -130,12 +150,13 @@
         })
         .then(data => {
             $("#cart-total-badge").text(data.totalItems);
+            pulseCartBadge();
             $("#cart-total-price").text(formatEuro(data.totalCart));
         })
         .catch(error => console.error('Error:', error));
     });
 
-    $(".remove-from-cart").click(function () {
+    $(document).on("click", ".remove-from-cart", function () {
         const id = $(this).data('id');
 
         const params = new URLSearchParams();
@@ -160,6 +181,7 @@
             });
 
             $("#cart-total-badge").text(data.totalItems);
+            pulseCartBadge();
             $("#cart-total-price").text(formatEuro(data.totalCart));
         })
         .catch(error => console.error('Error al eliminar:', error));

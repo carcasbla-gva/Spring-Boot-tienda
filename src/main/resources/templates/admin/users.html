@@ -73,7 +73,7 @@
                     <span class="badge bg-info text-dark"
                           th:text="${orderCounts.getOrDefault(u.id, 0L)}">0</span>
                 </td>
-                <td class="text-end">
+                <td class="text-end text-nowrap">
                     <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/users/{id}/edit(id=${u.id})}">
                         <i class="bi bi-pencil"></i> Editar
                     </a>
