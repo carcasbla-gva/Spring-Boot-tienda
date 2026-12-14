@@ -1,41 +1,83 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- Hero Start -->
-<div th:fragment="hero" class="container-fluid bg-primary py-5 mb-5 hero-header">
-    <div class="container py-5">
-        <div class="row justify-content-start">
-            <div class="col-lg-8 text-center text-lg-start">
-                <h1 class="display-1 text-uppercase text-dark mb-lg-4">Pet Shop</h1>
-                <h1 class="text-uppercase text-white mb-lg-4">Make Your Pets Happy</h1>
-                <p class="fs-4 text-white mb-lg-4">Dolore tempor clita lorem rebum kasd eirmod dolore diam eos kasd. Kasd clita ea justo est sed kasd erat clita sea</p>
-                <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
-                    <a th:href="@{/about}" class="btn btn-outline-light border-2 py-md-3 px-md-5 me-5">Read More</a>
-                    <button type="button" class="btn-play" data-bs-toggle="modal"
-                            data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-bs-target="#videoModal">
-                        <span></span>
+<section th:fragment="hero" class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-copy reveal">
+                <span class="eyebrow eyebrow--accent">Pet Shop · Est. 2024</span>
+                <h1 class="hero-title">
+                    <span class="line">Happy</span>
+                    <span class="line">Pets<span class="stroke">.</span></span>
+                    <span class="line"><span class="stroke">Bold</span> Care.</span>
+                </h1>
+                <p class="hero-lead">
+                    Alimentación, grooming y accesorios con actitud. Todo lo que tu mascota
+                    necesita para vivir a su mejor nivel, con la calidad que se merece.
+                </p>
+                <div class="hero-actions">
+                    <a th:href="@{/product}" class="btn btn-primary">
+                        Comprar ahora <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a th:href="@{/service}" class="btn btn-ghost">Ver servicios</a>
+                    <button type="button" class="btn btn-ghost btn-play"
+                            data-src="https://www.youtube.com/embed/DWRcNpR6Kdc"
+                            data-bs-toggle="modal" data-bs-target="#videoModal">
+                        <i class="bi bi-play-fill"></i> Ver film
                     </button>
-                    <h5 class="font-weight-normal text-white m-0 ms-4 d-none d-sm-block">Play Video</h5>
                 </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>4.9/5</strong>
+                        <span>Valoración media</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>+2.000</strong>
+                        <span>Mascotas felices</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>48h</strong>
+                        <span>Envío exprés</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <img th:src="@{/img/hero.jpg}" alt="Mascota feliz en Pet Shop">
+                <span class="hero-badge">-50%<small>Primer pedido</small></span>
             </div>
         </div>
     </div>
-</div>
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Shop the drop <i class="bi bi-asterisk"></i></span>
+            <span>Pet care premium <i class="bi bi-asterisk"></i></span>
+            <span>Envío 48h <i class="bi bi-asterisk"></i></span>
+            <span>Nuevos drops <i class="bi bi-asterisk"></i></span>
+            <span>Shop the drop <i class="bi bi-asterisk"></i></span>
+            <span>Pet care premium <i class="bi bi-asterisk"></i></span>
+            <span>Envío 48h <i class="bi bi-asterisk"></i></span>
+            <span>Nuevos drops <i class="bi bi-asterisk"></i></span>
+        </div>
+    </div>
+</section>
 <!-- Hero End -->
 
 <!-- Video Modal Start -->
-<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content rounded-0">
+<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Youtube Video</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="videoModalLabel">Pet Shop · Film</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body p-0">
                 <div class="ratio ratio-16x9">
-                    <iframe class="embed-responsive-item" src="" id="video" allowfullscreen allowscriptaccess="always"
-                            allow="autoplay"></iframe>
+                    <iframe class="embed-responsive-item" src="" id="video" title="Pet Shop film"
+                            allowfullscreen allowscriptaccess="always" allow="autoplay"></iframe>
                 </div>
             </div>
         </div>

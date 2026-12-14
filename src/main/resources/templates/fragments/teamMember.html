@@ -1,23 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<div th:fragment="item(member)" class="team-item">
-    <div class="position-relative overflow-hidden">
-        <img class="img-fluid w-100" th:src="@{'/img/' + ${member.photo}}" alt="">
+<article th:fragment="item(member)" class="team-card reveal">
+    <div class="team-media">
+        <img th:src="@{'/img/' + ${member.photo}}" th:alt="${member.name}" loading="lazy">
         <div class="team-overlay">
-            <div class="d-flex align-items-center justify-content-start">
-                <a class="btn btn-light btn-square mx-1" href="#"><i class="bi bi-twitter"></i></a>
-                <a class="btn btn-light btn-square mx-1" href="#"><i class="bi bi-facebook"></i></a>
-                <a class="btn btn-light btn-square mx-1" href="#"><i class="bi bi-linkedin"></i></a>
-            </div>
+            <a class="btn" href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a class="btn" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a class="btn" href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
         </div>
     </div>
-    <div class="bg-light text-center p-4">
-        <h5 class="text-uppercase" th:text="${member.name}">Full Name</h5>
-        <p class="m-0" th:text="${member.designation}">Designation</p>
+    <div class="team-info">
+        <h5 th:text="${member.name}">Full Name</h5>
+        <p th:text="${member.designation}">Designation</p>
     </div>
-</div>
+</article>
 
 </body>
 </html>

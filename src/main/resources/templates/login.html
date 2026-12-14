@@ -1,61 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:replace="~{base :: layout(~{::title}, ~{::main})}">
 <head>
-    <title>Log in!</title>
+    <title>Login — Pet Shop</title>
 </head>
 <body>
 <main>
-<div class="container py-5" style="max-width: 560px;">
-    <div th:if="${param.error}" class="alert alert-danger">
-        Email o contrasena incorrectos.
-    </div>
-    <div th:if="${param.registered}" class="alert alert-success">
-        Cuenta creada correctamente. Ya puedes iniciar sesion.
-    </div>
-    <div th:if="${param.logout}" class="alert alert-info">
-        Has cerrado la sesion.
-    </div>
+    <div class="section section--tight">
+        <div class="container">
+            <div class="auth-wrap">
+                <div class="auth-visual">
+                    <img th:src="@{/img/hero.jpg}" alt="">
+                    <div class="auth-visual__content">
+                        <span class="eyebrow">Welcome back</span>
+                        <h2 class="display">Good to see you again.</h2>
+                        <p style="color: rgba(242,240,234,.75); max-width: 34ch;">
+                            Entra en tu cuenta para ver tus pedidos, guardar favoritos y seguir el cuidado de tu mascota.
+                        </p>
+                    </div>
+                    <div class="auth-visual__content" style="font-size: .78rem; color: rgba(242,240,234,.7);">
+                        <strong style="color: var(--accent);">Usuarios de prueba</strong><br>
+                        admin@tienda.com / admin123<br>
+                        user@tienda.com / user123
+                    </div>
+                </div>
 
-    <div sec:authorize="isAuthenticated()" class="mb-3">
-        Has iniciado sesion como <strong sec:authentication="name">usuario</strong>,
-        <a th:href="@{/logout}">Logout</a>
-    </div>
+                <div class="auth-form">
+                    <div th:if="${param.error}" class="alert alert-danger">Email o contraseña incorrectos.</div>
+                    <div th:if="${param.registered}" class="alert alert-success">Cuenta creada correctamente. Ya puedes iniciar sesión.</div>
+                    <div th:if="${param.logout}" class="alert alert-info">Has cerrado la sesión.</div>
 
-    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
+                    <div sec:authorize="isAuthenticated()" class="alert alert-info">
+                        Has iniciado sesión como <strong sec:authentication="name">usuario</strong>.
+                        <a th:href="@{/logout}">Cerrar sesión</a>
+                    </div>
 
-    <form th:action="@{/login}" method="post">
-        <div class="mb-3">
-            <label for="inputEmail" class="form-label">Email</label>
-            <input type="email" name="email" id="inputEmail" class="form-control"
-                   autocomplete="email" required autofocus>
+                    <h1>Sign in</h1>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input type="email" name="email" id="inputEmail" class="form-control"
+                                   autocomplete="email" placeholder="tu@email.com" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Contraseña</label>
+                            <input type="password" name="password" id="inputPassword" class="form-control"
+                                   autocomplete="current-password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input type="checkbox" name="remember-me" id="rememberMe" class="form-check-input">
+                            <label class="form-check-label" for="rememberMe">Recordarme</label>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Entrar <i class="bi bi-arrow-right"></i></button>
+                    </form>
+
+                    <p class="mt-4 mb-0">
+                        ¿No tienes cuenta? <a th:href="@{/register}" style="border-bottom:1px solid var(--ink);">Regístrate</a>
+                    </p>
+                </div>
+            </div>
         </div>
-        <div class="mb-3">
-            <label for="inputPassword" class="form-label">Password</label>
-            <input type="password" name="password" id="inputPassword" class="form-control"
-                   autocomplete="current-password" required>
-        </div>
-
-        <div class="checkbox mb-3">
-            <label>
-                <input type="checkbox" name="remember-me"> Remember me
-            </label>
-        </div>
-
-        <button class="btn btn-lg btn-primary" type="submit">Sign in</button>
-    </form>
-
-    <p class="mt-4 mb-0">
-        No tienes cuenta? <a th:href="@{/register}">Registrate</a>
-    </p>
-
-    <div class="alert alert-light border mt-4 small">
-        <strong>Usuarios de prueba</strong><br>
-        admin@tienda.com / admin123<br>
-        user@tienda.com / user123
     </div>
-</div>
 </main>
 </body>
 </html>

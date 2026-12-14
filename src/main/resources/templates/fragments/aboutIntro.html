@@ -1,48 +1,55 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- About Start -->
-<div th:fragment="section" class="container-fluid py-5">
+<section th:fragment="section" class="about-section">
     <div class="container">
-        <div class="row gx-5">
-            <div class="col-lg-5 mb-5 mb-lg-0" style="min-height: 500px;">
-                <div class="position-relative h-100">
-                    <img class="position-absolute w-100 h-100 rounded" th:src="@{/img/about.jpg}" style="object-fit: cover;" alt="">
-                </div>
+        <div class="about-grid">
+            <div class="about-media reveal">
+                <img th:src="@{/img/about.jpg}" alt="Cuidado de mascotas en Pet Shop">
+                <span class="about-media__tag">Since 2024</span>
             </div>
-            <div class="col-lg-7">
-                <div class="border-start border-5 border-primary ps-5 mb-5">
-                    <h6 class="text-primary text-uppercase">About Us</h6>
-                    <h1 class="display-5 text-uppercase mb-0">We Keep Your Pets Happy All Time</h1>
-                </div>
-                <h4 class="text-body mb-4">Diam dolor diam ipsum tempor sit. Clita erat ipsum et lorem stet no labore lorem sit clita duo justo magna dolore</h4>
-                <div class="bg-light p-4">
-                    <ul class="nav nav-pills justify-content-between mb-3" id="pills-tab" role="tablist">
-                        <li class="nav-item w-50" role="presentation">
-                            <button class="nav-link text-uppercase w-100 active" id="pills-1-tab" data-bs-toggle="pill"
-                                    data-bs-target="#pills-1" type="button" role="tab" aria-controls="pills-1"
-                                    aria-selected="true">Our Mission</button>
-                        </li>
-                        <li class="nav-item w-50" role="presentation">
-                            <button class="nav-link text-uppercase w-100" id="pills-2-tab" data-bs-toggle="pill"
-                                    data-bs-target="#pills-2" type="button" role="tab" aria-controls="pills-2"
-                                    aria-selected="false">Our Vission</button>
-                        </li>
-                    </ul>
-                    <div class="tab-content" id="pills-tabContent">
-                        <div class="tab-pane fade show active" id="pills-1" role="tabpanel" aria-labelledby="pills-1-tab">
-                            <p class="mb-0">Tempor erat elitr at rebum at at clita aliquyam consetetur. Diam dolor diam ipsum et, tempor voluptua sit consetetur sit. Aliquyam diam amet diam et eos sadipscing labore. Clita erat ipsum et lorem et sit, sed stet no labore lorem sit. Sanctus clita duo justo et tempor consetetur takimata eirmod, dolores takimata consetetur invidunt magna dolores aliquyam dolores dolore. Amet erat amet et magna</p>
-                        </div>
-                        <div class="tab-pane fade" id="pills-2" role="tabpanel" aria-labelledby="pills-2-tab">
-                            <p class="mb-0">Tempor erat elitr at rebum at at clita aliquyam consetetur. Diam dolor diam ipsum et, tempor voluptua sit consetetur sit. Aliquyam diam amet diam et eos sadipscing labore. Clita erat ipsum et lorem et sit, sed stet no labore lorem sit. Sanctus clita duo justo et tempor consetetur takimata eirmod, dolores takimata consetetur invidunt magna dolores aliquyam dolores dolore. Amet erat amet et magna</p>
-                        </div>
+
+            <div class="about-copy reveal">
+                <span class="eyebrow">About us</span>
+                <h2 class="display">We keep your pets<br>happy, <span class="stroke">always</span></h2>
+                <p>
+                    No somos una tienda de mascotas más. Somos un estudio de cuidado
+                    diseñado para animales que forman parte de la familia: producto
+                    seleccionado, asesoramiento real y una experiencia tan cuidada
+                    como ellos.
+                </p>
+
+                <ul class="pill-tabs" role="tablist">
+                    <li role="presentation">
+                        <button class="pill-tab active" id="pills-1-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-1" type="button" role="tab"
+                                aria-controls="pills-1" aria-selected="true">Our Mission</button>
+                    </li>
+                    <li role="presentation">
+                        <button class="pill-tab" id="pills-2-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-2" type="button" role="tab"
+                                aria-controls="pills-2" aria-selected="false">Our Vision</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="pills-1" role="tabpanel" aria-labelledby="pills-1-tab">
+                        <p class="mb-0">Hacer que el cuidado de una mascota sea tan fácil y bonito como
+                            comprar tu ropa favorita. Producto honesto, precios claros y un equipo
+                            que trata a cada animal como si fuera suyo.</p>
+                    </div>
+                    <div class="tab-pane fade" id="pills-2" role="tabpanel" aria-labelledby="pills-2-tab">
+                        <p class="mb-0">Convertirnos en la referencia de pet care con identidad propia:
+                            una comunidad donde el diseño, el bienestar animal y la calidad van
+                            siempre en la misma dirección.</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 <!-- About End -->
 
 </body>

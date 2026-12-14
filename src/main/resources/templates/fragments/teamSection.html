@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- Team Start -->
-<div th:fragment="section(team)" class="container-fluid py-5">
+<section th:fragment="section(team)" class="section">
     <div class="container">
-        <div class="border-start border-5 border-primary ps-5 mb-5" style="max-width: 600px;">
-            <h6 class="text-primary text-uppercase">Team Members</h6>
-            <h1 class="display-5 text-uppercase mb-0">Qualified Pets Care Professionals</h1>
+        <div class="section-head">
+            <div class="section-head__copy">
+                <span class="eyebrow">The crew</span>
+                <h2 class="display">Qualified Pets Care<br>Professionals</h2>
+            </div>
+            <div class="section-head__side">
+                <a th:href="@{/contact}" class="link-arrow">Únete al equipo <i class="bi bi-arrow-right"></i></a>
+            </div>
         </div>
-        <div class="owl-carousel team-carousel position-relative" style="padding-right: 25px;">
+
+        <div class="team-grid">
             <th:block th:each="member : ${team}">
                 <div th:replace="~{fragments/teamMember :: item(${member})}"></div>
             </th:block>
         </div>
     </div>
-</div>
+</section>
 <!-- Team End -->
 
 </body>

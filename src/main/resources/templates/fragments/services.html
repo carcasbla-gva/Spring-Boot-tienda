@@ -1,78 +1,60 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- Services Start -->
-<div th:fragment="section" class="container-fluid py-5">
+<section th:fragment="section" class="section">
     <div class="container">
-        <div class="border-start border-5 border-primary ps-5 mb-5" style="max-width: 600px;">
-            <h6 class="text-primary text-uppercase">Services</h6>
-            <h1 class="display-5 text-uppercase mb-0">Our Excellent Pet Care Services</h1>
+        <div class="section-head">
+            <div class="section-head__copy">
+                <span class="eyebrow">Services</span>
+                <h2 class="display">Our Excellent<br>Pet Care Services</h2>
+            </div>
+            <div class="section-head__side">
+                <a th:href="@{/contact}" class="link-arrow">Reservar <i class="bi bi-arrow-right"></i></a>
+            </div>
         </div>
-        <div class="row g-5">
-            <div class="col-md-6">
-                <div class="service-item bg-light d-flex p-4">
-                    <i class="flaticon-house display-1 text-primary me-4"></i>
-                    <div>
-                        <h5 class="text-uppercase mb-3">Pet Boarding</h5>
-                        <p>Kasd dolor no lorem sit tempor at justo rebum rebum stet justo elitr dolor amet sit</p>
-                        <a class="text-primary text-uppercase" href="">Read More<i class="bi bi-chevron-right"></i></a>
-                    </div>
-                </div>
+
+        <div class="service-grid">
+            <div class="service-item">
+                <i class="bi bi-house-door"></i>
+                <h5>Pet Boarding</h5>
+                <p>Estancia cómoda y segura con atención personalizada mientras no estás.</p>
+                <a href="#">Read more <i class="bi bi-arrow-right"></i></a>
             </div>
-            <div class="col-md-6">
-                <div class="service-item bg-light d-flex p-4">
-                    <i class="flaticon-food display-1 text-primary me-4"></i>
-                    <div>
-                        <h5 class="text-uppercase mb-3">Pet Feeding</h5>
-                        <p>Kasd dolor no lorem sit tempor at justo rebum rebum stet justo elitr dolor amet sit</p>
-                        <a class="text-primary text-uppercase" href="">Read More<i class="bi bi-chevron-right"></i></a>
-                    </div>
-                </div>
+            <div class="service-item">
+                <i class="bi bi-egg-fried"></i>
+                <h5>Pet Feeding</h5>
+                <p>Dietas equilibradas y alimentación premium adaptada a cada mascota.</p>
+                <a href="#">Read more <i class="bi bi-arrow-right"></i></a>
             </div>
-            <div class="col-md-6">
-                <div class="service-item bg-light d-flex p-4">
-                    <i class="flaticon-grooming display-1 text-primary me-4"></i>
-                    <div>
-                        <h5 class="text-uppercase mb-3">Pet Grooming</h5>
-                        <p>Kasd dolor no lorem sit tempor at justo rebum rebum stet justo elitr dolor amet sit</p>
-                        <a class="text-primary text-uppercase" href="">Read More<i class="bi bi-chevron-right"></i></a>
-                    </div>
-                </div>
+            <div class="service-item">
+                <i class="bi bi-scissors"></i>
+                <h5>Pet Grooming</h5>
+                <p>Baño, corte y cuidado del pelaje con productos de primera calidad.</p>
+                <a href="#">Read more <i class="bi bi-arrow-right"></i></a>
             </div>
-            <div class="col-md-6">
-                <div class="service-item bg-light d-flex p-4">
-                    <i class="flaticon-cat display-1 text-primary me-4"></i>
-                    <div>
-                        <h5 class="text-uppercase mb-3">Pet Training</h5>
-                        <p>Kasd dolor no lorem sit tempor at justo rebum rebum stet justo elitr dolor amet sit</p>
-                        <a class="text-primary text-uppercase" href="">Read More<i class="bi bi-chevron-right"></i></a>
-                    </div>
-                </div>
+            <div class="service-item">
+                <i class="bi bi-mortarboard"></i>
+                <h5>Pet Training</h5>
+                <p>Sesiones de educación positiva para una convivencia más fácil.</p>
+                <a href="#">Read more <i class="bi bi-arrow-right"></i></a>
             </div>
-            <div class="col-md-6">
-                <div class="service-item bg-light d-flex p-4">
-                    <i class="flaticon-dog display-1 text-primary me-4"></i>
-                    <div>
-                        <h5 class="text-uppercase mb-3">Pet Exercise</h5>
-                        <p>Kasd dolor no lorem sit tempor at justo rebum rebum stet justo elitr dolor amet sit</p>
-                        <a class="text-primary text-uppercase" href="">Read More<i class="bi bi-chevron-right"></i></a>
-                    </div>
-                </div>
+            <div class="service-item">
+                <i class="bi bi-activity"></i>
+                <h5>Pet Exercise</h5>
+                <p>Actividad física y juego para mantener cuerpo y mente en forma.</p>
+                <a href="#">Read more <i class="bi bi-arrow-right"></i></a>
             </div>
-            <div class="col-md-6">
-                <div class="service-item bg-light d-flex p-4">
-                    <i class="flaticon-vaccine display-1 text-primary me-4"></i>
-                    <div>
-                        <h5 class="text-uppercase mb-3">Pet Treatment</h5>
-                        <p>Kasd dolor no lorem sit tempor at justo rebum rebum stet justo elitr dolor amet sit</p>
-                        <a class="text-primary text-uppercase" href="">Read More<i class="bi bi-chevron-right"></i></a>
-                    </div>
-                </div>
+            <div class="service-item">
+                <i class="bi bi-heart-pulse"></i>
+                <h5>Pet Treatment</h5>
+                <p>Seguimiento y cuidados especiales con asesoramiento profesional.</p>
+                <a href="#">Read more <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
-</div>
+</section>
 <!-- Services End -->
 
 </body>

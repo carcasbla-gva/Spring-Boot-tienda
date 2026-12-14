@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- Offer Start -->
-<div th:fragment="section" class="container-fluid bg-offer my-5 py-5">
-    <div class="container py-5">
-        <div class="row gx-5 justify-content-start">
-            <div class="col-lg-7">
-                <div class="border-start border-5 border-dark ps-5 mb-5">
-                    <h6 class="text-dark text-uppercase">Special Offer</h6>
-                    <h1 class="display-5 text-uppercase text-white mb-0">Save 50% on all items your first order</h1>
+<section th:fragment="section" class="offer">
+    <div class="container">
+        <div class="offer-inner">
+            <div class="reveal">
+                <span class="eyebrow">Special offer</span>
+                <h2 class="display">Save <em>50%</em><br>on your first order</h2>
+                <p>
+                    Entra en el club Pet Shop y estrena tu primer pedido con un 50% de
+                    descuento. Producto premium, envío en 48h y una comunidad que cuida
+                    a tu mascota tanto como tú.
+                </p>
+                <div class="offer-actions">
+                    <a th:href="@{/product}" class="btn btn-light">Shop now <i class="bi bi-arrow-right"></i></a>
+                    <a th:href="@{/about}" class="btn btn-outline-light">Read more</a>
                 </div>
-                <p class="text-white mb-4">Eirmod sed tempor lorem ut dolores sit kasd ipsum. Dolor ea et dolore et at sea ea at dolor justo ipsum duo rebum sea. Eos vero eos vero ea et dolore eirmod et. Dolores diam duo lorem. Elitr ut dolores magna sit. Sea dolore sed et.</p>
-                <a th:href="@{/product}" class="btn btn-light py-md-3 px-md-5 me-3">Shop Now</a>
-                <a th:href="@{/about}" class="btn btn-outline-light py-md-3 px-md-5">Read More</a>
+            </div>
+            <div class="offer-visual reveal">
+                <img th:src="@{/img/offer.jpg}" alt="Oferta especial Pet Shop" loading="lazy">
             </div>
         </div>
     </div>
-</div>
+</section>
 <!-- Offer End -->
 
 </body>

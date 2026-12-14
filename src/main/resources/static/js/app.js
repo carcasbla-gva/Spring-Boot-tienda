@@ -1,16 +1,22 @@
 (function () {
     // Bootstrap 5 ya no expone los modales como plugins de jQuery.
+    // getOrCreateInstance no existe en Bootstrap 5.0, así que creamos el
+    // modal manualmente si todavía no hay una instancia.
+    function getModal(element) {
+        return bootstrap.Modal.getInstance(element) || new bootstrap.Modal(element);
+    }
+
     function showModal($element) {
         const element = $element.get(0);
         if (element && window.bootstrap) {
-            bootstrap.Modal.getOrCreateInstance(element).show();
+            getModal(element).show();
         }
     }
 
     function hideModal($element) {
         const element = $element.get(0);
         if (element && window.bootstrap) {
-            bootstrap.Modal.getOrCreateInstance(element).hide();
+            getModal(element).hide();
         }
     }
 

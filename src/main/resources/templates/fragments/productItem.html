@@ -1,18 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<div th:fragment="item(product)" class="pb-5">
-    <div class="product-item position-relative bg-light d-flex flex-column text-center">
-        <img class="img-fluid mb-4" th:src="@{'/img/' + ${product.photo}}" alt="">
-        <h6 class="text-uppercase" th:text="${product.name}">Product</h6>
-        <h5 class="text-primary mb-0" th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 2)}">$0.00</h5>
-        <div class="btn-action d-flex justify-content-center">
-            <a class="btn btn-primary py-2 px-3 add-to-cart" th:attr="data-id=${product.id}" href="#"><i class="bi bi-cart"></i></a>
-            <a class="btn btn-primary py-2 px-3 open-info-product" th:attr="data-id=${product.id}" href="#"><i class="bi bi-eye"></i></a>
-        </div>
+<article th:fragment="item(product)" class="product-card reveal">
+    <a class="product-media open-info-product" th:attr="data-id=${product.id}" href="#" aria-label="Ver producto">
+        <img th:src="@{'/img/' + ${product.photo}}" th:alt="${product.name}" loading="lazy">
+        <span class="product-tag">New</span>
+    </a>
+
+    <div class="product-info">
+        <h3 class="product-name" th:text="${product.name}">Product</h3>
+        <span class="product-price" th:text="|€ ${#numbers.formatDecimal(product.price, 1, 2)}|">€ 0,00</span>
     </div>
-</div>
+
+    <div class="product-actions">
+        <a class="btn btn-primary add-to-cart" th:attr="data-id=${product.id}" href="#">
+            <i class="bi bi-bag-plus"></i> Add to cart
+        </a>
+        <a class="btn btn-ghost btn-icon open-info-product" th:attr="data-id=${product.id}" href="#"
+           aria-label="Vista rápida">
+            <i class="bi bi-eye"></i>
+        </a>
+    </div>
+</article>
 
 </body>
 </html>

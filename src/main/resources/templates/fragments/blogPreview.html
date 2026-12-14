@@ -1,58 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- Blog Start -->
-<div th:fragment="section" class="container-fluid py-5">
+<section th:fragment="section" class="section">
     <div class="container">
-        <div class="border-start border-5 border-primary ps-5 mb-5" style="max-width: 600px;">
-            <h6 class="text-primary text-uppercase">Latest Blog</h6>
-            <h1 class="display-5 text-uppercase mb-0">Latest Articles From Our Blog Post</h1>
+        <div class="section-head">
+            <div class="section-head__copy">
+                <span class="eyebrow">Journal</span>
+                <h2 class="display">Latest articles<br>from the pack</h2>
+            </div>
+            <div class="section-head__side">
+                <a th:href="@{/blog}" class="link-arrow">Ver journal <i class="bi bi-arrow-right"></i></a>
+            </div>
         </div>
-        <div class="row g-5">
-            <div class="col-lg-6">
-                <div class="blog-item">
-                    <div class="row g-0 bg-light overflow-hidden">
-                        <div class="col-12 col-sm-5 h-100">
-                            <img class="img-fluid h-100" th:src="@{/img/blog-1.jpg}" style="object-fit: cover;" alt="">
-                        </div>
-                        <div class="col-12 col-sm-7 h-100 d-flex flex-column justify-content-center">
-                            <div class="p-4">
-                                <div class="d-flex mb-3">
-                                    <small class="me-3"><i class="bi bi-bookmarks me-2"></i>Web Design</small>
-                                    <small><i class="bi bi-calendar-date me-2"></i>01 Jan, 2045</small>
-                                </div>
-                                <h5 class="text-uppercase mb-3">Dolor sit magna rebum clita rebum dolor</h5>
-                                <p>Ipsum sed lorem amet dolor amet duo ipsum amet et dolore est stet tempor eos dolor</p>
-                                <a class="text-primary text-uppercase" th:href="@{/detail}">Read More<i class="bi bi-chevron-right"></i></a>
-                            </div>
-                        </div>
+
+        <div class="blog-grid">
+            <article class="blog-card reveal">
+                <a th:href="@{/detail}" class="blog-card__media">
+                    <img th:src="@{/img/blog-1.jpg}" alt="Artículo del blog" loading="lazy">
+                </a>
+                <div class="blog-card__body">
+                    <div class="blog-meta">
+                        <span><i class="bi bi-bookmarks"></i>Pet care</span>
+                        <span><i class="bi bi-calendar-date"></i>01 Ene 2025</span>
                     </div>
+                    <h5><a th:href="@{/detail}">Cómo elegir la alimentación perfecta para tu perro</a></h5>
+                    <p>Guía rápida para entender etiquetas, porciones y necesidades reales según edad y actividad.</p>
+                    <a th:href="@{/detail}" class="link-arrow">Read more <i class="bi bi-arrow-right"></i></a>
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="blog-item">
-                    <div class="row g-0 bg-light overflow-hidden">
-                        <div class="col-12 col-sm-5 h-100">
-                            <img class="img-fluid h-100" th:src="@{/img/blog-2.jpg}" style="object-fit: cover;" alt="">
-                        </div>
-                        <div class="col-12 col-sm-7 h-100 d-flex flex-column justify-content-center">
-                            <div class="p-4">
-                                <div class="d-flex mb-3">
-                                    <small class="me-3"><i class="bi bi-bookmarks me-2"></i>Web Design</small>
-                                    <small><i class="bi bi-calendar-date me-2"></i>01 Jan, 2045</small>
-                                </div>
-                                <h5 class="text-uppercase mb-3">Dolor sit magna rebum clita rebum dolor</h5>
-                                <p>Ipsum sed lorem amet dolor amet duo ipsum amet et dolore est stet tempor eos dolor</p>
-                                <a class="text-primary text-uppercase" th:href="@{/detail}">Read More<i class="bi bi-chevron-right"></i></a>
-                            </div>
-                        </div>
+            </article>
+
+            <article class="blog-card reveal">
+                <a th:href="@{/detail}" class="blog-card__media">
+                    <img th:src="@{/img/blog-2.jpg}" alt="Artículo del blog" loading="lazy">
+                </a>
+                <div class="blog-card__body">
+                    <div class="blog-meta">
+                        <span><i class="bi bi-bookmarks"></i>Grooming</span>
+                        <span><i class="bi bi-calendar-date"></i>12 Ene 2025</span>
                     </div>
+                    <h5><a th:href="@{/detail}">Rutina de grooming en casa: 5 pasos clave</a></h5>
+                    <p>Todo lo que puedes hacer entre visita y visita para mantener el pelaje sano y brillante.</p>
+                    <a th:href="@{/detail}" class="link-arrow">Read more <i class="bi bi-arrow-right"></i></a>
                 </div>
-            </div>
+            </article>
         </div>
     </div>
-</div>
+</section>
 <!-- Blog End -->
 
 </body>

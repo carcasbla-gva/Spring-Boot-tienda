@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{base :: layout(~{::title}, ~{::main})}">
 <head>
-    <title>Testimonial</title>
+    <title>Reseñas — Pet Shop</title>
 </head>
 <body>
 <main>
+    <div class="page-head">
+        <div class="container">
+            <span class="eyebrow">Reviews</span>
+            <h1 class="display">Good vibes<br>only</h1>
+            <p>Lo que dicen las familias que ya forman parte de la comunidad Pet Shop.</p>
+        </div>
+    </div>
     <div th:replace="~{fragments/testimonials :: section}"></div>
 </main>
 </body>

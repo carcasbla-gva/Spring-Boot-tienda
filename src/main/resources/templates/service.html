@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{base :: layout(~{::title}, ~{::main})}">
 <head>
-    <title>Services</title>
+    <title>Servicios — Pet Shop</title>
 </head>
 <body>
 <main>
+    <div class="page-head">
+        <div class="container">
+            <span class="eyebrow">Services</span>
+            <h1 class="display">Care, done right</h1>
+            <p>Servicios pensados para el bienestar real de tu mascota, con profesionales que saben lo que hacen.</p>
+        </div>
+    </div>
     <div th:replace="~{fragments/services :: section}"></div>
     <div th:replace="~{fragments/testimonials :: section}"></div>
     <div th:replace="~{fragments/pricing :: section}"></div>

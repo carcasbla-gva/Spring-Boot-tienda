@@ -1,104 +1,83 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{base :: layout(~{::title}, ~{::main})}">
 <head>
-    <title>Post</title>
+    <title>Artículo — Pet Shop</title>
 </head>
 <body>
 <main>
-<!-- Blog Start -->
-<div class="container py-5">
-    <div class="row g-5">
-        <div class="col-lg-8">
-            <!-- Blog Detail Start -->
-            <div class="mb-5">
-                <img class="img-fluid w-100 rounded mb-5" th:src="@{/img/blog-1.jpg}" alt="">
-                <h1 class="text-uppercase mb-4">Diam dolor est labore duo ipsum clita sed et lorem tempor duo</h1>
-                <p>Sadipscing labore amet rebum est et justo gubergren. Et eirmod ipsum sit diam ut
-                    magna lorem. Nonumy vero labore lorem sanctus rebum et lorem magna kasd, stet
-                    amet magna accusam consetetur eirmod. Kasd accusam sit ipsum sadipscing et at at
-                    sanctus et. Ipsum sit gubergren dolores et, consetetur justo invidunt at et
-                    aliquyam ut et vero clita. Diam sea sea no sed dolores diam nonumy, gubergren
-                    sit stet no diam kasd vero.</p>
-                <p>Voluptua est takimata stet invidunt sed rebum nonumy stet, clita aliquyam dolores
-                    vero stet consetetur elitr takimata rebum sanctus. Sit sed accusam stet sit
-                    nonumy kasd diam dolores, sanctus lorem kasd duo dolor dolor vero sit et. Labore
-                    ipsum duo sanctus amet eos et. Consetetur no sed et aliquyam ipsum justo et,
-                    clita lorem sit vero amet amet est dolor elitr, stet et no diam sit. Dolor erat
-                    justo dolore sit invidunt.</p>
-                <p>Diam dolor est labore duo invidunt ipsum clita et, sed et lorem voluptua tempor
-                    invidunt at est sanctus sanctus. Clita dolores sit kasd diam takimata justo diam
-                    lorem sed. Magna amet sed rebum eos. Clita no magna no dolor erat diam tempor
-                    rebum consetetur, sanctus labore sed nonumy diam lorem amet eirmod. No at tempor
-                    sea diam kasd, takimata ea nonumy elitr sadipscing gubergren erat. Gubergren at
-                    lorem invidunt sadipscing rebum sit amet ut ut, voluptua diam dolores at
-                    sadipscing stet. Clita dolor amet dolor ipsum vero ea ea eos.</p>
-            </div>
-            <!-- Blog Detail End -->
+    <div class="section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <article class="mb-5">
+                        <div class="blog-meta mb-3">
+                            <span><i class="bi bi-bookmarks"></i>Pet care</span>
+                            <span><i class="bi bi-calendar-date"></i>01 Ene 2025</span>
+                            <span><i class="bi bi-person"></i>Por el equipo Pet Shop</span>
+                        </div>
+                        <h1 class="display mb-4">Cómo elegir la alimentación perfecta para tu perro</h1>
+                        <div class="blog-card__media mb-4">
+                            <img th:src="@{/img/blog-1.jpg}" alt="Artículo del journal">
+                        </div>
+                        <p>Sadipscing labore amet rebum est et justo gubergren. Et eirmod ipsum sit diam ut
+                            magna lorem. Nonumy vero labore lorem sanctus rebum et lorem magna kasd, stet
+                            amet magna accusam consetetur eirmod. Kasd accusam sit ipsum sadipscing et at at
+                            sanctus et.</p>
+                        <p>Voluptua est takimata stet invidunt sed rebum nonumy stet, clita aliquyam dolores
+                            vero stet consetetur elitr takimata rebum sanctus. Sit sed accusam stet sit
+                            nonumy kasd diam dolores, sanctus lorem kasd duo dolor dolor vero sit et.</p>
+                        <h3 class="mt-4 mb-3">Lo que importa de verdad</h3>
+                        <p>Diam dolor est labore duo invidunt ipsum clita et, sed et lorem voluptua tempor
+                            invidunt at est sanctus sanctus. Clita dolores sit kasd diam takimata justo diam
+                            lorem sed. Magna amet sed rebum eos.</p>
+                    </article>
 
-            <!-- Comment List Start -->
-            <div class="mb-5">
-                <h3 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">3 Comments</h3>
-                <div class="d-flex mb-4">
-                    <img th:src="@{/img/user.jpg}" class="img-fluid" style="width: 45px; height: 45px;" alt="">
-                    <div class="ps-3">
-                        <h6><a href="">John Doe</a> <small><i>01 Jan 2045</i></small></h6>
-                        <p>Diam amet duo labore stet elitr invidunt ea clita ipsum voluptua, tempor labore
-                            accusam ipsum et no at. Kasd diam tempor rebum magna dolores sed eirmod</p>
-                        <button class="btn btn-sm btn-light">Reply</button>
+                    <div class="mb-5">
+                        <h3 class="display mb-4" style="font-size: 2rem;">Comments</h3>
+                        <div class="d-flex gap-3 mb-4">
+                            <img th:src="@{/img/user.jpg}" alt="" style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%;">
+                            <div>
+                                <h6 class="mb-1">John Doe <small class="text-muted">· 01 Ene 2025</small></h6>
+                                <p class="mb-2">Diam amet duo labore stet elitr invidunt ea clita ipsum voluptua, tempor labore accusam ipsum et no at.</p>
+                                <button class="btn btn-ghost btn-sm">Reply</button>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-4">
+                            <img th:src="@{/img/user.jpg}" alt="" style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%;">
+                            <div>
+                                <h6 class="mb-1">Jane Roe <small class="text-muted">· 02 Ene 2025</small></h6>
+                                <p class="mb-2">Kasd diam tempor rebum magna dolores sed eirmod, consetetur sadipscing elitr.</p>
+                                <button class="btn btn-ghost btn-sm">Reply</button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="d-flex mb-4">
-                    <img th:src="@{/img/user.jpg}" class="img-fluid" style="width: 45px; height: 45px;" alt="">
-                    <div class="ps-3">
-                        <h6><a href="">John Doe</a> <small><i>01 Jan 2045</i></small></h6>
-                        <p>Diam amet duo labore stet elitr invidunt ea clita ipsum voluptua, tempor labore
-                            accusam ipsum et no at. Kasd diam tempor rebum magna dolores sed eirmod</p>
-                        <button class="btn btn-sm btn-light">Reply</button>
-                    </div>
-                </div>
-                <div class="d-flex ms-5 mb-4">
-                    <img th:src="@{/img/user.jpg}" class="img-fluid" style="width: 45px; height: 45px;" alt="">
-                    <div class="ps-3">
-                        <h6><a href="">John Doe</a> <small><i>01 Jan 2045</i></small></h6>
-                        <p>Diam amet duo labore stet elitr invidunt ea clita ipsum voluptua, tempor labore
-                            accusam ipsum et no at. Kasd diam tempor rebum magna dolores sed eirmod</p>
-                        <button class="btn btn-sm btn-light">Reply</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Comment List End -->
 
-            <!-- Comment Form Start -->
-            <div class="bg-light rounded p-5">
-                <h3 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">Leave a comment</h3>
-                <form>
-                    <div class="row g-3">
-                        <div class="col-12 col-sm-6">
-                            <input type="text" class="form-control bg-white border-0" placeholder="Your Name" style="height: 55px;">
-                        </div>
-                        <div class="col-12 col-sm-6">
-                            <input type="email" class="form-control bg-white border-0" placeholder="Your Email" style="height: 55px;">
-                        </div>
-                        <div class="col-12">
-                            <input type="text" class="form-control bg-white border-0" placeholder="Website" style="height: 55px;">
-                        </div>
-                        <div class="col-12">
-                            <textarea class="form-control bg-white border-0" rows="5" placeholder="Comment"></textarea>
-                        </div>
-                        <div class="col-12">
-                            <button class="btn btn-primary w-100 py-3" type="submit">Leave Your Comment</button>
-                        </div>
+                    <div class="cart-empty">
+                        <h3 class="display mb-3" style="font-size: 1.8rem;">Leave a comment</h3>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <input type="text" class="form-control" placeholder="Tu nombre">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <input type="email" class="form-control" placeholder="Tu email">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="5" placeholder="Comentario"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100" type="submit">Enviar comentario</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
-                </form>
+                </div>
+
+                <div th:replace="~{fragments/blogSidebar :: sidebar}"></div>
             </div>
-            <!-- Comment Form End -->
         </div>
-
-        <div th:replace="~{fragments/blogSidebar :: sidebar}"></div>
     </div>
-</div>
-<!-- Blog End -->
 </main>
 </body>
 </html>

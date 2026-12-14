@@ -1,66 +1,61 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <th:block th:fragment="modals">
 
-    <!-- Modal informacion de producto -->
-    <div id="infoProduct" class="modal" tabindex="-1" role="dialog">
-        <div class="modal-dialog" role="document">
+    <!-- Modal información de producto -->
+    <div id="infoProduct" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="infoProductLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Product</h5>
-                    <button type="button" class="close closeInfoProduct" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <h5 class="modal-title" id="infoProductLabel">Quick view</h5>
+                    <button type="button" class="btn-close closeInfoProduct" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="border-start border-5 border-primary ps-5 mb-5" style="max-width: 600px;">
-                        <h4 id="productName" class="text-primary text-uppercase">Name</h4>
+                    <div class="modal-product-media">
+                        <img id="productImage" th:src="@{/img/product-1.png}" alt="Producto">
                     </div>
-                    <img id="productImage" class="img-fluid mb-4" th:src="@{/img/product-1.png}" alt="">
-                    <div class="text-center bg-primary p-4 mb-2">
-                        <h1 class="display-4 text-white mb-0">
-                            <span id="productPrice">10</span><small class="align-top" style="font-size: 22px; line-height: 45px;">&euro;</small>
-                        </h1>
-                    </div>
+                    <h4 id="productName" class="mb-2">Product</h4>
+                    <span class="modal-price">
+                        <span id="productPrice">0</span><small>€</small>
+                    </span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary closeInfoProduct" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-secondary closeInfoProduct" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal producto anadido al carrito -->
+    <!-- Modal producto añadido al carrito -->
     <div class="modal fade" id="cart-modal" tabindex="-1" role="dialog" aria-labelledby="cartModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Product added to cart</h5>
-                    <button type="button" class="close closeCart" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <h5 class="modal-title" id="cartModalLabel">Añadido al carrito</h5>
+                    <button type="button" class="btn-close closeCart" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
                     <div id="data-container">
-                        <div class="row align-items-center">
-                            <div class="col-md-3">
-                                <img class="img-thumbnail img-responsive" id="cartModalImage" style="max-width:128px" src="" alt="">
+                        <div class="row align-items-center g-4">
+                            <div class="col-md-4">
+                                <div class="modal-product-media mb-0">
+                                    <img id="cartModalImage" src="" alt="Producto">
+                                </div>
                             </div>
-                            <div class="col-md-9">
+                            <div class="col-md-8">
                                 <h4 class="name" id="cartModalName"></h4>
-                                <div class="d-flex align-items-center mt-2">
-                                    <input type="number" min="1" id="cartModalQuantity" class="form-control w-25 me-2" value="1">
-                                    <button class="btn btn-secondary update" id="cartModalUpdate">Update</button>
+                                <div class="d-flex align-items-center gap-2 mt-3">
+                                    <input type="number" min="1" id="cartModalQuantity" class="form-control" style="max-width: 110px;" value="1">
+                                    <button class="btn btn-secondary update" id="cartModalUpdate">Actualizar</button>
                                 </div>
                             </div>
                         </div>
-                        <hr>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <a th:href="@{/cart}" class="btn btn-primary">View cart</a>
-                            </div>
+                        <hr class="my-4">
+                        <div class="d-flex flex-wrap gap-2">
+                            <a th:href="@{/cart}" class="btn btn-primary">Ver carrito <i class="bi bi-arrow-right"></i></a>
+                            <button type="button" class="btn btn-ghost closeCart" data-bs-dismiss="modal">Seguir comprando</button>
                         </div>
                     </div>
                 </div>

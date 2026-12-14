@@ -1,86 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- Footer Start -->
-<div th:fragment="footer">
-    <div class="container-fluid bg-light mt-5 py-5">
-        <div class="container pt-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">Get In Touch</h5>
-                    <p class="mb-4">No dolore ipsum accusam no lorem. Invidunt sed clita kasd clita et et dolor sed dolor</p>
-                    <p class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i>123 Street, New York, USA</p>
-                    <p class="mb-2"><i class="bi bi-envelope-open text-primary me-2"></i>info@example.com</p>
-                    <p class="mb-0"><i class="bi bi-telephone text-primary me-2"></i>+012 345 67890</p>
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <p class="footer-wordmark" aria-hidden="true">Pet Shop</p>
+
+        <div class="footer-grid">
+            <div>
+                <h6>Pet Shop®</h6>
+                <p>Tienda y cuidado premium para mascotas con actitud. Producto seleccionado, asesoramiento real y una comunidad que cuida.</p>
+                <div class="footer-contact mt-4">
+                    <span><i class="bi bi-geo-alt"></i> 123 Street, New York, USA</span>
+                    <span><i class="bi bi-envelope"></i> info@example.com</span>
+                    <span><i class="bi bi-telephone"></i> +012 345 67890</span>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">Quick Links</h5>
-                    <div class="d-flex flex-column justify-content-start">
-                        <a class="text-body mb-2" th:href="@{/}"><i class="bi bi-arrow-right text-primary me-2"></i>Home</a>
-                        <a class="text-body mb-2" th:href="@{/about}"><i class="bi bi-arrow-right text-primary me-2"></i>About Us</a>
-                        <a class="text-body mb-2" th:href="@{/service}"><i class="bi bi-arrow-right text-primary me-2"></i>Our Services</a>
-                        <a class="text-body mb-2" th:href="@{/team}"><i class="bi bi-arrow-right text-primary me-2"></i>Meet The Team</a>
-                        <a class="text-body mb-2" th:href="@{/blog}"><i class="bi bi-arrow-right text-primary me-2"></i>Latest Blog</a>
-                        <a class="text-body" th:href="@{/contact}"><i class="bi bi-arrow-right text-primary me-2"></i>Contact Us</a>
-                    </div>
+            </div>
+
+            <div>
+                <h6>Shop</h6>
+                <div class="footer-links">
+                    <a th:href="@{/product}">Productos</a>
+                    <a th:href="@{/price}">Precios</a>
+                    <a th:href="@{/service}">Servicios</a>
+                    <a th:href="@{/cart}">Carrito</a>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">Popular Links</h5>
-                    <div class="d-flex flex-column justify-content-start">
-                        <a class="text-body mb-2" th:href="@{/}"><i class="bi bi-arrow-right text-primary me-2"></i>Home</a>
-                        <a class="text-body mb-2" th:href="@{/about}"><i class="bi bi-arrow-right text-primary me-2"></i>About Us</a>
-                        <a class="text-body mb-2" th:href="@{/product}"><i class="bi bi-arrow-right text-primary me-2"></i>Products</a>
-                        <a class="text-body mb-2" th:href="@{/price}"><i class="bi bi-arrow-right text-primary me-2"></i>Pricing Plan</a>
-                        <a class="text-body mb-2" th:href="@{/testimonial}"><i class="bi bi-arrow-right text-primary me-2"></i>Testimonial</a>
-                        <a class="text-body" th:href="@{/contact}"><i class="bi bi-arrow-right text-primary me-2"></i>Contact Us</a>
-                    </div>
+            </div>
+
+            <div>
+                <h6>Explore</h6>
+                <div class="footer-links">
+                    <a th:href="@{/about}">Nosotros</a>
+                    <a th:href="@{/team}">Equipo</a>
+                    <a th:href="@{/blog}">Journal</a>
+                    <a th:href="@{/contact}">Contacto</a>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">Newsletter</h5>
-                    <form action="">
-                        <div class="input-group">
-                            <input type="text" class="form-control p-3" placeholder="Your Email">
-                            <button class="btn btn-primary">Sign Up</button>
-                        </div>
-                    </form>
-                    <h6 class="text-uppercase mt-4 mb-3">Follow Us</h6>
-                    <div class="d-flex">
-                        <a class="btn btn-outline-primary btn-square me-2" href="#"><i class="bi bi-twitter"></i></a>
-                        <a class="btn btn-outline-primary btn-square me-2" href="#"><i class="bi bi-facebook"></i></a>
-                        <a class="btn btn-outline-primary btn-square me-2" href="#"><i class="bi bi-linkedin"></i></a>
-                        <a class="btn btn-outline-primary btn-square" href="#"><i class="bi bi-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="col-12 text-center text-body">
-                    <a class="text-body" href="">Terms &amp; Conditions</a>
-                    <span class="mx-1">|</span>
-                    <a class="text-body" href="">Privacy Policy</a>
-                    <span class="mx-1">|</span>
-                    <a class="text-body" href="">Customer Support</a>
-                    <span class="mx-1">|</span>
-                    <a class="text-body" href="">Payments</a>
-                    <span class="mx-1">|</span>
-                    <a class="text-body" href="">Help</a>
-                    <span class="mx-1">|</span>
-                    <a class="text-body" href="">FAQs</a>
+            </div>
+
+            <div>
+                <h6>Newsletter</h6>
+                <p>Únete al club. Drops, guías y ofertas antes que nadie.</p>
+                <form class="newsletter" onsubmit="return false;">
+                    <input type="email" placeholder="tu@email.com" aria-label="Email">
+                    <button type="submit" aria-label="Suscribirse"><i class="bi bi-arrow-right"></i></button>
+                </form>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="container-fluid bg-dark text-white-50 py-4">
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-md-6 text-center text-md-start">
-                    <p class="mb-md-0">&copy; <a class="text-white" href="#">Your Site Name</a>. All Rights Reserved.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <p class="mb-0">Designed by <a class="text-white" href="https://htmlcodex.com">HTML Codex</a></p>
-                </div>
-            </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2025 Pet Shop. Todos los derechos reservados.</span>
+            <span>
+                <a href="#">Términos</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a>
+            </span>
         </div>
     </div>
-</div>
+</footer>
 <!-- Footer End -->
 
 </body>

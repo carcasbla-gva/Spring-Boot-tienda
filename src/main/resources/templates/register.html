@@ -1,43 +1,65 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{base :: layout(~{::title}, ~{::main})}">
 <head>
-    <title>Register</title>
+    <title>Registro — Pet Shop</title>
 </head>
 <body>
 <main>
-<div class="container py-5" style="max-width: 560px;">
-    <h1>Register</h1>
+    <div class="section section--tight">
+        <div class="container">
+            <div class="auth-wrap">
+                <div class="auth-visual">
+                    <img th:src="@{/img/about.jpg}" alt="">
+                    <div class="auth-visual__content">
+                        <span class="eyebrow">Join the pack</span>
+                        <h2 class="display">Create your account.</h2>
+                        <p style="color: rgba(242,240,234,.75); max-width: 34ch;">
+                            Únete al club Pet Shop: drops antes que nadie, ofertas y el mejor cuidado para tu mascota.
+                        </p>
+                    </div>
+                    <div class="auth-visual__content" style="font-size: .78rem; color: rgba(242,240,234,.7);">
+                        <i class="bi bi-truck" style="color: var(--accent);"></i> Envío gratis desde 40€<br>
+                        <i class="bi bi-arrow-counterclockwise" style="color: var(--accent);"></i> Devoluciones en 30 días
+                    </div>
+                </div>
 
-    <form th:action="@{/register}" th:object="${form}" method="post">
-        <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" th:field="*{email}" id="email" class="form-control"
-                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
-            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                <div class="auth-form">
+                    <h1>Registro</h1>
+
+                    <form th:action="@{/register}" th:object="${form}" method="post">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" th:field="*{email}" id="email" class="form-control"
+                                   placeholder="tu@email.com"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" th:field="*{password}" id="password" class="form-control"
+                                   placeholder="••••••••" autocomplete="new-password"
+                                   th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input type="checkbox" th:field="*{agreeTerms}" id="agreeTerms" class="form-check-input">
+                            <label class="form-check-label" for="agreeTerms">Acepto los términos y condiciones</label>
+                        </div>
+                        <div class="text-danger small mb-3" th:if="${#fields.hasErrors('agreeTerms')}" th:errors="*{agreeTerms}"></div>
+
+                        <button type="submit" class="btn btn-primary">Crear cuenta <i class="bi bi-arrow-right"></i></button>
+                    </form>
+
+                    <p class="mt-4 mb-0">
+                        ¿Ya tienes cuenta? <a th:href="@{/login}" style="border-bottom:1px solid var(--ink);">Inicia sesión</a>
+                    </p>
+                </div>
+            </div>
         </div>
-
-        <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input type="password" th:field="*{password}" id="password" class="form-control"
-                   autocomplete="new-password"
-                   th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'">
-            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
-        </div>
-
-        <div class="form-check mb-2">
-            <input type="checkbox" th:field="*{agreeTerms}" id="agreeTerms" class="form-check-input">
-            <label class="form-check-label" for="agreeTerms">Acepto los terminos y condiciones</label>
-        </div>
-        <div class="text-danger small mb-3" th:if="${#fields.hasErrors('agreeTerms')}" th:errors="*{agreeTerms}"></div>
-
-        <button type="submit" class="btn btn-primary">Register</button>
-    </form>
-
-    <p class="mt-4 mb-0">
-        Ya tienes cuenta? <a th:href="@{/login}">Inicia sesion</a>
-    </p>
-</div>
+    </div>
 </main>
 </body>
 </html>

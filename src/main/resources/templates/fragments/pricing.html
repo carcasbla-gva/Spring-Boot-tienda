@@ -1,111 +1,62 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <!-- Pricing Plan Start -->
-<div th:fragment="section" class="container-fluid py-5">
+<section th:fragment="section" class="section">
     <div class="container">
-        <div class="border-start border-5 border-primary ps-5 mb-5" style="max-width: 600px;">
-            <h6 class="text-primary text-uppercase">Pricing Plan</h6>
-            <h1 class="display-5 text-uppercase mb-0">Competitive Pricing For Pet Services</h1>
+        <div class="section-head">
+            <div class="section-head__copy">
+                <span class="eyebrow">Membership</span>
+                <h2 class="display">Competitive Pricing<br>For Pet Services</h2>
+            </div>
+            <div class="section-head__side">
+                <a th:href="@{/contact}" class="link-arrow">Hablar con nosotros <i class="bi bi-arrow-right"></i></a>
+            </div>
         </div>
-        <div class="row g-5">
-            <div class="col-lg-4">
-                <div class="bg-light text-center pt-5 mt-lg-5">
-                    <h2 class="text-uppercase">Basic</h2>
-                    <h6 class="text-body mb-5">The Best Choice</h6>
-                    <div class="text-center bg-primary p-4 mb-2">
-                        <h1 class="display-4 text-white mb-0">
-                            <small class="align-top" style="font-size: 22px; line-height: 45px;">$</small>49<small
-                                class="align-bottom" style="font-size: 16px; line-height: 40px;">/ Mo</small>
-                        </h1>
-                    </div>
-                    <div class="text-center p-4">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>HTML5 &amp; CSS3</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Bootstrap v5</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Responsive Layout</span>
-                            <i class="bi bi-x fs-4 text-danger"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Browsers Compatibility</span>
-                            <i class="bi bi-x fs-4 text-danger"></i>
-                        </div>
-                        <a th:href="@{/product}" class="btn btn-primary text-uppercase py-2 px-4 my-3">Order Now</a>
-                    </div>
-                </div>
+
+        <div class="pricing-grid">
+            <div class="price-card reveal">
+                <h3 class="price-card__name">Basic</h3>
+                <p class="price-card__note">The best choice</p>
+                <div class="price-card__amount">49<small>€ / mes</small></div>
+                <ul class="price-card__features">
+                    <li><span>Alimentación mensual</span><i class="bi bi-check2"></i></li>
+                    <li><span>Asesoramiento básico</span><i class="bi bi-check2"></i></li>
+                    <li><span>Grooming incluido</span><i class="bi bi-x"></i></li>
+                    <li><span>Envío prioritario</span><i class="bi bi-x"></i></li>
+                </ul>
+                <a th:href="@{/product}" class="btn btn-primary">Order now</a>
             </div>
-            <div class="col-lg-4">
-                <div class="bg-light text-center pt-5">
-                    <h2 class="text-uppercase">Standard</h2>
-                    <h6 class="text-body mb-5">The Best Choice</h6>
-                    <div class="text-center bg-dark p-4 mb-2">
-                        <h1 class="display-4 text-white mb-0">
-                            <small class="align-top" style="font-size: 22px; line-height: 45px;">$</small>99<small
-                                class="align-bottom" style="font-size: 16px; line-height: 40px;">/ Mo</small>
-                        </h1>
-                    </div>
-                    <div class="text-center p-4">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>HTML5 &amp; CSS3</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Bootstrap v5</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Responsive Layout</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Browsers Compatibility</span>
-                            <i class="bi bi-x fs-4 text-danger"></i>
-                        </div>
-                        <a th:href="@{/product}" class="btn btn-primary text-uppercase py-2 px-4 my-3">Order Now</a>
-                    </div>
-                </div>
+
+            <div class="price-card price-card--featured reveal">
+                <h3 class="price-card__name">Standard</h3>
+                <p class="price-card__note">Most popular</p>
+                <div class="price-card__amount">99<small>€ / mes</small></div>
+                <ul class="price-card__features">
+                    <li><span>Alimentación mensual</span><i class="bi bi-check2"></i></li>
+                    <li><span>Asesoramiento premium</span><i class="bi bi-check2"></i></li>
+                    <li><span>Grooming incluido</span><i class="bi bi-check2"></i></li>
+                    <li><span>Envío prioritario</span><i class="bi bi-x"></i></li>
+                </ul>
+                <a th:href="@{/product}" class="btn btn-primary">Order now</a>
             </div>
-            <div class="col-lg-4">
-                <div class="bg-light text-center pt-5 mt-lg-5">
-                    <h2 class="text-uppercase">Extended</h2>
-                    <h6 class="text-body mb-5">The Best Choice</h6>
-                    <div class="text-center bg-primary p-4 mb-2">
-                        <h1 class="display-4 text-white mb-0">
-                            <small class="align-top" style="font-size: 22px; line-height: 45px;">$</small>149<small
-                                class="align-bottom" style="font-size: 16px; line-height: 40px;">/ Mo</small>
-                        </h1>
-                    </div>
-                    <div class="text-center p-4">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>HTML5 &amp; CSS3</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Bootstrap v5</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Responsive Layout</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span>Browsers Compatibility</span>
-                            <i class="bi bi-check2 fs-4 text-primary"></i>
-                        </div>
-                        <a th:href="@{/product}" class="btn btn-primary text-uppercase py-2 px-4 my-3">Order Now</a>
-                    </div>
-                </div>
+
+            <div class="price-card reveal">
+                <h3 class="price-card__name">Extended</h3>
+                <p class="price-card__note">All in</p>
+                <div class="price-card__amount">149<small>€ / mes</small></div>
+                <ul class="price-card__features">
+                    <li><span>Alimentación mensual</span><i class="bi bi-check2"></i></li>
+                    <li><span>Asesoramiento premium</span><i class="bi bi-check2"></i></li>
+                    <li><span>Grooming incluido</span><i class="bi bi-check2"></i></li>
+                    <li><span>Envío prioritario</span><i class="bi bi-check2"></i></li>
+                </ul>
+                <a th:href="@{/product}" class="btn btn-primary">Order now</a>
             </div>
         </div>
     </div>
-</div>
+</section>
 <!-- Pricing Plan End -->
 
 </body>

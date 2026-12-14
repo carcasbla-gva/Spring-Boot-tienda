@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{base :: layout(~{::title}, ~{::main})}">
 <head>
-    <title>PET SHOP - Pet Shop Website Template</title>
+    <title>Pet Shop — Cuidado premium para tu mascota</title>
 </head>
 <body>
 <main>
     <div th:replace="~{fragments/hero :: hero}"></div>
+    <div th:replace="~{fragments/productSection :: section(${products})}"></div>
     <div th:replace="~{fragments/aboutIntro :: section}"></div>
     <div th:replace="~{fragments/services :: section}"></div>
-    <div th:replace="~{fragments/productSection :: section(${products})}"></div>
     <div th:replace="~{fragments/offer :: section}"></div>
     <div th:replace="~{fragments/pricing :: section}"></div>
     <div th:replace="~{fragments/teamSection :: section(${team})}"></div>
