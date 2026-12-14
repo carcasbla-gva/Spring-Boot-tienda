@@ -21,7 +21,7 @@
 
             header.querySelectorAll('.main-nav a').forEach(function (link) {
                 link.addEventListener('click', function () {
-                    if (window.innerWidth < 992) {
+                    if (window.innerWidth < 1100) {
                         header.classList.remove('nav-open');
                         document.body.classList.remove('nav-locked');
                         navToggle.setAttribute('aria-expanded', 'false');
@@ -33,7 +33,7 @@
             // Dropdown en móvil
             header.querySelectorAll('.nav-dropdown-toggle').forEach(function (toggle) {
                 toggle.addEventListener('click', function () {
-                    if (window.innerWidth < 992) {
+                    if (window.innerWidth < 1100) {
                         var parent = toggle.closest('.nav-dropdown');
                         var open = parent.classList.toggle('is-open');
                         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Checkout — Pet Shop</title>
+</head>
+<body>
+<main>
+    <div class="page-head">
+        <div class="container">
+            <span class="eyebrow">Checkout</span>
+            <h1 class="display">Finalizar pedido</h1>
+            <p>Introduce tus datos de envío para completar la compra.</p>
+        </div>
+    </div>
+
+    <div class="section section--tight">
+        <div class="container">
+            <form th:action="@{/cart/checkout}" method="post" class="cart-grid">
+                <div>
+                    <h3 class="display mb-4" style="font-size: 1.8rem;">Datos de envío</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="checkoutName" class="form-label">Nombre completo</label>
+                            <input type="text" id="checkoutName" name="name" class="form-control"
+                                   placeholder="Laura Gómez" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="checkoutEmail" class="form-label">Correo electrónico</label>
+                            <input type="email" id="checkoutEmail" name="email" class="form-control"
+                                   placeholder="laura@ejemplo.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="checkoutAddress" class="form-label">Dirección</label>
+                            <input type="text" id="checkoutAddress" name="address" class="form-control"
+                                   placeholder="Calle Mayor 12, 3º B" required>
+                        </div>
+                        <div class="col-md-7">
+                            <label for="checkoutCity" class="form-label">Ciudad</label>
+                            <input type="text" id="checkoutCity" name="city" class="form-control"
+                                   placeholder="Madrid" required>
+                        </div>
+                        <div class="col-md-5">
+                            <label for="checkoutPostal" class="form-label">Código postal</label>
+                            <input type="text" id="checkoutPostal" name="postalCode" class="form-control"
+                                   placeholder="28013" required>
+                        </div>
+                    </div>
+
+                    <h3 class="display mt-5 mb-3" style="font-size: 1.8rem;">Método de pago</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="d-flex align-items-center gap-2 p-3 border" style="cursor: pointer;">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <span><i class="bi bi-credit-card me-1"></i> Tarjeta de crédito / débito</span>
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="d-flex align-items-center gap-2 p-3 border" style="cursor: pointer;">
+                                <input type="radio" name="paymentMethod" value="bizum">
+                                <span><i class="bi bi-phone me-1"></i> Bizum / Transferencia</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="cart-summary">
+                    <h5>Tu pedido</h5>
+
+                    <div class="d-flex flex-column gap-2 pb-3 mb-3"
+                         style="border-bottom: 1px solid rgba(242,240,234,.18); font-size: .9rem;">
+                        <div th:each="item : ${items}" class="d-flex justify-content-between gap-2">
+                            <span th:text="|${item.quantity}x ${item.name}|">1x Producto</span>
+                            <span th:text="|${#numbers.formatDecimal(item.price * item.quantity, 1, 2)} €|">0,00 €</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2" style="font-size: .85rem; color: rgba(242,240,234,.75);">
+                        <span>Subtotal</span>
+                        <span th:text="|${#numbers.formatDecimal(subtotal, 1, 2)} €|">0,00 €</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3" style="font-size: .85rem; color: rgba(242,240,234,.75);">
+                        <span>Envío</span>
+                        <span th:text="${shipping == 0} ? 'Gratis' : |${#numbers.formatDecimal(shipping, 1, 2)} €|">Gratis</span>
+                    </div>
+
+                    <div class="total">
+                        <small>TOTAL</small>
+                        <span th:text="|${#numbers.formatDecimal(totalOrder, 1, 2)} €|">0,00 €</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-light w-100">
+                        Confirmar pedido <i class="bi bi-check2-circle"></i>
+                    </button>
+                    <a th:href="@{/cart}" class="btn btn-outline-light w-100 mt-2">
+                        Volver al carrito
+                    </a>
+                </aside>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

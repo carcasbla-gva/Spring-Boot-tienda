@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
@@ -11,6 +12,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -68,6 +70,37 @@ class WebSmokeTest {
                         .delete("/cart/delete").param("id", "1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalItems").value(0));
+    }
+
+    @Test
+    void checkoutRedirectsWhenCartIsEmptyAndCompletesOrderWhenNotEmpty() throws Exception {
+        MockHttpSession session = new MockHttpSession();
+
+        mockMvc.perform(get("/cart/checkout").session(session))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/cart"));
+
+        mockMvc.perform(post("/cart/add").session(session).param("id", "1").param("quantity", "1"))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(get("/cart/checkout").session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Finalizar pedido")))
+                .andExpect(content().string(containsString("Alimento Premium para Perros")));
+
+        mockMvc.perform(post("/cart/checkout").session(session)
+                        .param("name", "Laura Gómez")
+                        .param("email", "laura@ejemplo.com")
+                        .param("address", "Calle Mayor 12")
+                        .param("city", "Madrid")
+                        .param("postalCode", "28013"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("¡Pedido confirmado!")))
+                .andExpect(content().string(containsString("Laura Gómez")));
+
+        mockMvc.perform(get("/cart/checkout").session(session))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/cart"));
     }
 
     @Test

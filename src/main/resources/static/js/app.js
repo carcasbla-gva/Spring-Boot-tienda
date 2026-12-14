@@ -102,9 +102,18 @@
         .catch(error => console.error('Error al actualizar:', error));
     });
 
+    function formatEuro(value) {
+        return Number(value || 0).toFixed(2).replace('.', ',') + ' \u20AC';
+    }
+
     $(".cart-item-qty").on('change', function () {
-        const id = $(this).data('id');
-        const quantity = $(this).val();
+        const $input = $(this);
+        const id = $input.data('id');
+        let quantity = parseInt($input.val(), 10);
+        if (isNaN(quantity) || quantity < 1) {
+            quantity = 1;
+            $input.val(1);
+        }
 
         const params = new URLSearchParams();
         params.append('id', id);
@@ -115,11 +124,13 @@
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: params.toString()
         })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+            return response.json();
+        })
         .then(data => {
             $("#cart-total-badge").text(data.totalItems);
-            $("#cart-total-price").text(parseFloat(data.totalCart).toFixed(2) + ' \u20AC');
-            location.reload();
+            $("#cart-total-price").text(formatEuro(data.totalCart));
         })
         .catch(error => console.error('Error:', error));
     });
@@ -135,14 +146,21 @@
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: params.toString()
         })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+            return response.json();
+        })
         .then(data => {
             $(`#item-${id}`).hide('slow', function () {
-                $(`#item-${id}`).remove();
+                $(this).remove();
+                if (data.totalItems === 0 || $('.cart-item').length === 0) {
+                    $('.cart-empty').removeClass('d-none');
+                    $('.cart-summary a[href$="/checkout"]').addClass('disabled').attr('aria-disabled', 'true');
+                }
             });
 
             $("#cart-total-badge").text(data.totalItems);
-            $("#cart-total-price").text(parseFloat(data.totalCart).toFixed(2) + ' \u20AC');
+            $("#cart-total-price").text(formatEuro(data.totalCart));
         })
         .catch(error => console.error('Error al eliminar:', error));
     });

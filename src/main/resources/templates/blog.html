@@ -16,8 +16,8 @@
 
     <div class="section">
         <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-8">
+            <div class="journal-grid">
+                <div>
                     <div class="blog-list">
                         <article class="blog-card" th:each="i : ${#numbers.sequence(1, 6)}">
                             <a th:href="@{/detail}" class="blog-card__media">
@@ -35,7 +35,7 @@
                         </article>
                     </div>
 
-                    <div class="d-flex gap-2 mt-4">
+                    <div class="d-flex flex-wrap gap-2 mt-4">
                         <a href="#" class="btn btn-ghost btn-sm"><i class="bi bi-arrow-left"></i></a>
                         <a href="#" class="btn btn-primary btn-sm">01</a>
                         <a href="#" class="btn btn-ghost btn-sm">02</a>

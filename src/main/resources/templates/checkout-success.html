@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Pedido confirmado — Pet Shop</title>
+</head>
+<body>
+<main>
+    <div class="page-head">
+        <div class="container">
+            <span class="eyebrow">Order Confirmed</span>
+            <h1 class="display">¡Pedido confirmado!</h1>
+            <p>Gracias por tu compra, <strong th:text="${customerName}">cliente</strong>. Referencia:
+                <strong th:text="${orderRef}">PET-000000</strong>.
+            </p>
+        </div>
+    </div>
+
+    <div class="section section--tight">
+        <div class="container">
+            <div class="cart-grid">
+                <div>
+                    <div class="cart-empty text-start">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bi bi-check-circle-fill" style="font-size: 1.8rem;"></i>
+                            <h3 class="display mb-0" style="font-size: 1.8rem;">Resumen de envío</h3>
+                        </div>
+                        <p class="mb-1"><strong>Destinatario:</strong> <span th:text="${customerName}">Nombre</span></p>
+                        <p class="mb-1"><strong>Email:</strong> <span th:text="${customerEmail}">email@ejemplo.com</span></p>
+                        <p class="mb-3"><strong>Dirección:</strong> <span th:text="${customerAddress}">Dirección</span></p>
+
+                        <h5 class="text-uppercase mt-4 mb-2" style="font-size: .78rem; letter-spacing: .12em;">Artículos</h5>
+                        <div th:each="item : ${items}" class="d-flex justify-content-between py-2"
+                             style="border-bottom: 1px solid var(--line);">
+                            <span th:text="|${item.quantity} × ${item.name}|">1 × Producto</span>
+                            <strong th:text="|${#numbers.formatDecimal(item.price * item.quantity, 1, 2)} €|">0,00 €</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="cart-summary">
+                    <h5>Total pagado</h5>
+                    <div class="total">
+                        <small th:text="${orderRef}">PET-000000</small>
+                        <span th:text="|${#numbers.formatDecimal(totalOrder, 1, 2)} €|">0,00 €</span>
+                    </div>
+                    <a th:href="@{/product}" class="btn btn-light w-100">
+                        Seguir comprando <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a th:href="@{/}" class="btn btn-outline-light w-100 mt-2">
+                        Volver al inicio
+                    </a>
+                </aside>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

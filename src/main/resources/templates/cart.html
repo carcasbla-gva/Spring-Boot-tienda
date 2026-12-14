@@ -18,7 +18,7 @@
         <div class="container">
             <div class="cart-grid">
                 <div>
-                    <div th:if="${#lists.isEmpty(items)}" class="cart-empty">
+                    <div class="cart-empty" th:classappend="${!#lists.isEmpty(items)} ? 'd-none'">
                         <i class="bi bi-bag" style="font-size: 2.4rem;"></i>
                         <h3 class="display mt-3" style="font-size: 2rem;">Tu carrito está vacío</h3>
                         <p class="text-muted">Todavía no has añadido nada. Descubre el drop.</p>
@@ -56,7 +56,9 @@
                         <span id="cart-total-price"
                               th:text="|${#numbers.formatDecimal(totalCart, 1, 2)} €|">0 €</span>
                     </div>
-                    <a th:href="@{/product}" class="btn btn-light w-100">Checkout <i class="bi bi-arrow-right"></i></a>
+                    <a th:href="@{/cart/checkout}" class="btn btn-light w-100"
+                       th:classappend="${#lists.isEmpty(items)} ? 'disabled'"
+                       th:attr="aria-disabled=${#lists.isEmpty(items)}">Checkout <i class="bi bi-arrow-right"></i></a>
                     <a th:href="@{/product}" class="btn btn-outline-light w-100 mt-2">Seguir comprando</a>
                     <p class="mt-4 mb-0" style="font-size: .74rem; color: rgba(242,240,234,.55);">
                         Envío gratis desde 40€ · Devoluciones en 30 días

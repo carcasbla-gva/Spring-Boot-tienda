@@ -27,6 +27,9 @@ import java.util.stream.Collectors;
 @RequestMapping("/cart")
 public class CartController {
 
+    private static final double FREE_SHIPPING_THRESHOLD = 40.0;
+    private static final double STANDARD_SHIPPING_COST = 4.90;
+
     private final ProductService productService;
     private final CartService cartService;
 
@@ -37,30 +40,60 @@ public class CartController {
 
     @GetMapping({"", "/"})
     public String index(Model model) {
-        Map<Long, Integer> cart = cartService.getCart();
-
-        Map<Long, Product> productsById = cart.isEmpty()
-                ? Map.of()
-                : productService.getFromCart().stream()
-                        .collect(Collectors.toMap(Product::getId, Function.identity()));
-
-        List<CartItem> items = new ArrayList<>();
-        double totalCart = 0;
-
-        for (Map.Entry<Long, Integer> entry : cart.entrySet()) {
-            Product product = productsById.get(entry.getKey());
-            if (product == null) {
-                continue;
-            }
-            int quantity = entry.getValue();
-            totalCart += quantity * product.getPrice();
-            items.add(new CartItem(product.getId(), product.getName(), product.getPhoto(),
-                    product.getPrice(), quantity));
-        }
+        List<CartItem> items = buildCartItems();
+        double totalCart = calculateSubtotal(items);
 
         model.addAttribute("items", items);
         model.addAttribute("totalCart", totalCart);
         return "cart";
+    }
+
+    @GetMapping("/checkout")
+    public String checkout(Model model) {
+        List<CartItem> items = buildCartItems();
+        if (items.isEmpty()) {
+            return "redirect:/cart";
+        }
+
+        double subtotal = calculateSubtotal(items);
+        double shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0.0 : STANDARD_SHIPPING_COST;
+
+        model.addAttribute("items", items);
+        model.addAttribute("subtotal", subtotal);
+        model.addAttribute("shipping", shipping);
+        model.addAttribute("totalOrder", subtotal + shipping);
+        return "checkout";
+    }
+
+    @PostMapping("/checkout")
+    public String processCheckout(@RequestParam String name,
+                                  @RequestParam String email,
+                                  @RequestParam String address,
+                                  @RequestParam String city,
+                                  @RequestParam String postalCode,
+                                  @RequestParam(defaultValue = "card") String paymentMethod,
+                                  Model model) {
+        List<CartItem> items = buildCartItems();
+        if (items.isEmpty()) {
+            return "redirect:/cart";
+        }
+
+        double subtotal = calculateSubtotal(items);
+        double shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0.0 : STANDARD_SHIPPING_COST;
+        String orderRef = "PET-" + Long.toString(System.currentTimeMillis() % 1_000_000L, 36).toUpperCase();
+
+        cartService.clear();
+
+        model.addAttribute("orderRef", orderRef);
+        model.addAttribute("customerName", name.trim());
+        model.addAttribute("customerEmail", email.trim());
+        model.addAttribute("customerAddress", address.trim() + ", " + postalCode.trim() + " " + city.trim());
+        model.addAttribute("paymentMethod", paymentMethod);
+        model.addAttribute("items", items);
+        model.addAttribute("subtotal", subtotal);
+        model.addAttribute("shipping", shipping);
+        model.addAttribute("totalOrder", subtotal + shipping);
+        return "checkout-success";
     }
 
     @PostMapping("/add")
@@ -96,21 +129,37 @@ public class CartController {
         return totals();
     }
 
-    private Map<String, Object> totals() {
+    private List<CartItem> buildCartItems() {
         Map<Long, Integer> cart = cartService.getCart();
+        if (cart.isEmpty()) {
+            return List.of();
+        }
 
-        Map<Long, Product> productsById = cart.isEmpty()
-                ? Map.of()
-                : productService.getFromCart().stream()
-                        .collect(Collectors.toMap(Product::getId, Function.identity()));
+        Map<Long, Product> productsById = productService.getFromCart().stream()
+                .collect(Collectors.toMap(Product::getId, Function.identity()));
 
-        double totalCart = 0;
+        List<CartItem> items = new ArrayList<>();
         for (Map.Entry<Long, Integer> entry : cart.entrySet()) {
             Product product = productsById.get(entry.getKey());
-            if (product != null) {
-                totalCart += entry.getValue() * product.getPrice();
+            if (product == null) {
+                continue;
             }
+            items.add(new CartItem(product.getId(), product.getName(), product.getPhoto(),
+                    product.getPrice(), entry.getValue()));
         }
+        return items;
+    }
+
+    private double calculateSubtotal(List<CartItem> items) {
+        double total = 0;
+        for (CartItem item : items) {
+            total += item.quantity() * item.price();
+        }
+        return total;
+    }
+
+    private Map<String, Object> totals() {
+        double totalCart = calculateSubtotal(buildCartItems());
 
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("totalCart", totalCart);

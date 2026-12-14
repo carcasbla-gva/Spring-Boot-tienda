@@ -63,6 +63,11 @@ public class CartService {
         session.setAttribute(KEY, cart);
     }
 
+    /** Vacía el carrito de la sesión actual. */
+    public void clear() {
+        session.removeAttribute(KEY);
+    }
+
     public int totalItems() {
         int total = 0;
         for (Integer quantity : getCart().values()) {
