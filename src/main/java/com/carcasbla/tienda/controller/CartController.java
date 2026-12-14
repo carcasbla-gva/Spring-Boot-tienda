@@ -1,7 +1,11 @@
 package com.carcasbla.tienda.controller;
 
 import com.carcasbla.tienda.dto.CartItem;
+import com.carcasbla.tienda.model.Order;
+import com.carcasbla.tienda.model.OrderItem;
 import com.carcasbla.tienda.model.Product;
+import com.carcasbla.tienda.repository.OrderRepository;
+import com.carcasbla.tienda.repository.UserRepository;
 import com.carcasbla.tienda.service.CartService;
 import com.carcasbla.tienda.service.ProductService;
 import org.springframework.http.HttpStatus;
@@ -16,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.security.Principal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -32,10 +37,17 @@ public class CartController {
 
     private final ProductService productService;
     private final CartService cartService;
+    private final OrderRepository orderRepository;
+    private final UserRepository userRepository;
 
-    public CartController(ProductService productService, CartService cartService) {
+    public CartController(ProductService productService,
+                          CartService cartService,
+                          OrderRepository orderRepository,
+                          UserRepository userRepository) {
         this.productService = productService;
         this.cartService = cartService;
+        this.orderRepository = orderRepository;
+        this.userRepository = userRepository;
     }
 
     @GetMapping({"", "/"})
@@ -49,7 +61,7 @@ public class CartController {
     }
 
     @GetMapping("/checkout")
-    public String checkout(Model model) {
+    public String checkout(Principal principal, Model model) {
         List<CartItem> items = buildCartItems();
         if (items.isEmpty()) {
             return "redirect:/cart";
@@ -62,6 +74,7 @@ public class CartController {
         model.addAttribute("subtotal", subtotal);
         model.addAttribute("shipping", shipping);
         model.addAttribute("totalOrder", subtotal + shipping);
+        model.addAttribute("defaultEmail", principal != null ? principal.getName() : "");
         return "checkout";
     }
 
@@ -80,19 +93,38 @@ public class CartController {
 
         double subtotal = calculateSubtotal(items);
         double shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0.0 : STANDARD_SHIPPING_COST;
+        double totalOrder = subtotal + shipping;
         String orderRef = "PET-" + Long.toString(System.currentTimeMillis() % 1_000_000L, 36).toUpperCase();
+        String normalizedEmail = email.trim().toLowerCase();
+        String fullAddress = address.trim() + ", " + postalCode.trim() + " " + city.trim();
+
+        Order order = new Order();
+        order.setOrderRef(orderRef);
+        order.setCustomerName(name.trim());
+        order.setCustomerEmail(normalizedEmail);
+        order.setCustomerAddress(fullAddress);
+        order.setPaymentMethod(paymentMethod);
+        order.setSubtotal(subtotal);
+        order.setShipping(shipping);
+        order.setTotalOrder(totalOrder);
+        order.setUser(userRepository.findByEmail(normalizedEmail).orElse(null));
+
+        for (CartItem item : items) {
+            order.addItem(new OrderItem(item.id(), item.name(), item.price(), item.quantity()));
+        }
+        orderRepository.save(order);
 
         cartService.clear();
 
         model.addAttribute("orderRef", orderRef);
-        model.addAttribute("customerName", name.trim());
-        model.addAttribute("customerEmail", email.trim());
-        model.addAttribute("customerAddress", address.trim() + ", " + postalCode.trim() + " " + city.trim());
+        model.addAttribute("customerName", order.getCustomerName());
+        model.addAttribute("customerEmail", order.getCustomerEmail());
+        model.addAttribute("customerAddress", order.getCustomerAddress());
         model.addAttribute("paymentMethod", paymentMethod);
         model.addAttribute("items", items);
         model.addAttribute("subtotal", subtotal);
         model.addAttribute("shipping", shipping);
-        model.addAttribute("totalOrder", subtotal + shipping);
+        model.addAttribute("totalOrder", totalOrder);
         return "checkout-success";
     }
 

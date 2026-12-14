@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Admin - Pedidos</title>
+</head>
+<body>
+<main class="container-fluid px-4 py-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0">Pedidos</h2>
+        <p class="text-muted mb-0">Listado de compras realizadas y gestión de su estado.</p>
+    </div>
+</div>
+
+<div class="alert alert-success" th:if="${message}" th:text="${message}">Estado actualizado</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+            <tr>
+                <th>Referencia</th>
+                <th>Fecha</th>
+                <th>Cliente / Usuario</th>
+                <th>Artículos</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th class="text-end">Cambiar estado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td class="fw-bold" th:text="${order.orderRef}">PET-000000</td>
+                <td class="text-muted small"
+                    th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">14/12/2026 08:30</td>
+                <td>
+                    <div class="fw-semibold" th:text="${order.customerName}">Nombre</div>
+                    <div class="small text-muted" th:text="${order.customerEmail}">email@ejemplo.com</div>
+                    <span th:if="${order.user != null}" class="badge bg-info text-dark mt-1">
+                        Usuario: <span th:text="${order.user.email}">user</span>
+                    </span>
+                    <span th:if="${order.user == null}" class="badge bg-secondary mt-1">Invitado</span>
+                </td>
+                <td>
+                    <ul class="list-unstyled mb-0 small">
+                        <li th:each="item : ${order.items}"
+                            th:text="|${item.quantity} × ${item.productName}|">1 × Producto</li>
+                    </ul>
+                </td>
+                <td class="fw-semibold"
+                    th:text="|${#numbers.formatDecimal(order.totalOrder, 1, 2)} €|">0,00 €</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${order.status.name() == 'ENTREGADO'} ? 'bg-success' :
+                                          (${order.status.name() == 'ENVIADO'} ? 'bg-primary' :
+                                          (${order.status.name() == 'PREPARANDO'} ? 'bg-info text-dark' :
+                                          (${order.status.name() == 'CANCELADO'} ? 'bg-danger' : 'bg-warning text-dark')))"
+                          th:text="${order.status.label}">Pendiente</span>
+                </td>
+                <td class="text-end">
+                    <form class="d-inline-flex align-items-center gap-2"
+                          th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post">
+                        <select name="status" class="form-select form-select-sm" style="width: auto;">
+                            <option th:each="st : ${statuses}"
+                                    th:value="${st.name()}"
+                                    th:text="${st.label}"
+                                    th:selected="${st == order.status}">Pendiente</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Guardar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(orders)}">
+                <td colspan="7" class="text-center text-muted py-5">Todavía no hay pedidos registrados.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Admin - Usuarios</title>
+</head>
+<body>
+<main class="container-fluid px-4 py-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h2 class="mb-0">Usuarios registrados</h2>
+        <p class="text-muted mb-0">Consulta los usuarios de la tienda y filtra por correo o rol.</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-dark fs-6" th:text="|${#lists.size(users)} usuarios|">0 usuarios</span>
+        <a class="btn btn-primary" th:href="@{/admin/users/new}"><i class="bi bi-plus-lg"></i> Nuevo usuario</a>
+    </div>
+</div>
+
+<div class="alert alert-success" th:if="${message}" th:text="${message}">Guardado</div>
+<div class="alert alert-danger" th:if="${error}" th:text="${error}">Error</div>
+
+<div class="card p-3 mb-4">
+    <form th:action="@{/admin/users}" method="get" class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <label for="userSearchInput" class="form-label small text-muted mb-1">Buscar por correo</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" id="userSearchInput" name="q" class="form-control"
+                       th:value="${q}" placeholder="Ej. user@tienda.com o gmail...">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label for="userRoleSelect" class="form-label small text-muted mb-1">Rol</label>
+            <select id="userRoleSelect" name="role" class="form-select">
+                <option value="" th:selected="${selectedRole == ''}">Todos los roles</option>
+                <option value="ROLE_ADMIN" th:selected="${selectedRole == 'ROLE_ADMIN'}">Administrador (ROLE_ADMIN)</option>
+                <option value="ROLE_USER" th:selected="${selectedRole == 'ROLE_USER'}">Usuario (ROLE_USER)</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">
+                <i class="bi bi-funnel"></i> Filtrar
+            </button>
+            <a th:href="@{/admin/users}" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="usersTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Correo electrónico</th>
+                <th>Roles</th>
+                <th>Pedidos</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}" class="user-row"
+                th:attr="data-email=${#strings.toLowerCase(u.email)},data-roles=${#strings.listJoin(u.roles, ',')}">
+                <td th:text="${u.id}">1</td>
+                <td class="fw-semibold" th:text="${u.email}">user@tienda.com</td>
+                <td>
+                    <span th:each="r : ${u.roles}" class="badge me-1"
+                          th:classappend="${r == 'ROLE_ADMIN'} ? 'bg-danger' : 'bg-secondary'"
+                          th:text="${r}">ROLE_USER</span>
+                </td>
+                <td>
+                    <span class="badge bg-info text-dark"
+                          th:text="${orderCounts.getOrDefault(u.id, 0L)}">0</span>
+                </td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/users/{id}/edit(id=${u.id})}">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <form class="d-inline" th:action="@{/admin/users/{id}/delete(id=${u.id})}"
+                          method="post" onsubmit="return confirm('¿Seguro que quieres borrar este usuario?');">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">
+                            <i class="bi bi-trash"></i> Borrar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            <tr id="usersEmptyRow" th:classappend="${!#lists.isEmpty(users)} ? 'd-none'">
+                <td colspan="5" class="text-center text-muted py-5">No se encontraron usuarios con ese filtro.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var searchInput = document.getElementById('userSearchInput');
+        var roleSelect = document.getElementById('userRoleSelect');
+        var rows = document.querySelectorAll('#usersTable tbody tr.user-row');
+        var emptyRow = document.getElementById('usersEmptyRow');
+
+        function applyLiveFilter() {
+            if (!rows.length) return;
+            var q = (searchInput.value || '').trim().toLowerCase();
+            var role = roleSelect.value || '';
+            var visible = 0;
+
+            rows.forEach(function (row) {
+                var email = row.getAttribute('data-email') || '';
+                var roles = row.getAttribute('data-roles') || '';
+                var matchesEmail = !q || email.indexOf(q) !== -1;
+                var matchesRole = !role || roles.split(',').indexOf(role) !== -1;
+                var show = matchesEmail && matchesRole;
+                row.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+
+            if (emptyRow) {
+                emptyRow.classList.toggle('d-none', visible > 0);
+            }
+        }
+
+        if (searchInput) searchInput.addEventListener('input', applyLiveFilter);
+        if (roleSelect) roleSelect.addEventListener('change', applyLiveFilter);
+    })();
+</script>
+</main>
+</body>
+</html>

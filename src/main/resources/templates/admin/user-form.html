@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${isEdit} ? 'Admin - Editar usuario' : 'Admin - Nuevo usuario'">Admin - Usuario</title>
+</head>
+<body>
+<main class="container-fluid px-4 py-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0" th:text="${isEdit} ? 'Editar usuario' : 'Nuevo usuario'">Usuario</h2>
+    <a class="btn btn-outline-secondary" th:href="@{/admin/users}"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+<div class="card p-4" style="max-width: 760px;">
+    <form th:action="@{/admin/users/save}" th:object="${form}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Correo electrónico</label>
+            <input type="email" th:field="*{email}" id="email" class="form-control"
+                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" th:field="*{password}" id="password" class="form-control"
+                   th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            <div class="form-text" th:if="${!isEdit}">Mínimo 6 caracteres.</div>
+            <div class="form-text" th:if="${isEdit}">Déjalo vacío para mantener la contraseña actual.</div>
+        </div>
+
+        <div class="form-check mb-4">
+            <input type="checkbox" th:field="*{admin}" id="admin" class="form-check-input">
+            <label for="admin" class="form-check-label">Administrador (<code>ROLE_ADMIN</code>)</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+    </form>
+</div>
+</main>
+</body>
+</html>
