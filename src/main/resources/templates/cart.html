@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Cart</title>
+</head>
+<body>
+<main>
+<div class="container py-5">
+    <div class="row">
+        <!-- Listado de productos -->
+        <div class="col-lg-8">
+            <div th:if="${#lists.isEmpty(items)}" class="alert alert-info text-center py-4">
+                <h4>El carro de la compra esta vacio</h4>
+                <a th:href="@{/product}" class="btn btn-primary mt-2">Ver productos</a>
+            </div>
+
+            <th:block th:each="item : ${items}">
+                <div class="card mb-3 p-3 shadow-sm" th:id="|item-${item.id}|">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md-4 text-center">
+                            <img th:src="@{'/img/' + ${item.photo}}" class="img-fluid rounded"
+                                 style="max-height: 160px;" th:alt="${item.name}">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h4 class="card-title text-primary"
+                                    th:text="${#numbers.formatDecimal(item.price, 1, 2)} + ' \u20AC'">0 &euro;</h4>
+                                <h6 class="text-uppercase mb-2" th:text="${item.name}">Product</h6>
+                                <p class="text-muted small mb-2">DOLOR SIT MAGNA REBUM CLITA PRIMUM DOLOR</p>
+                                <p class="mb-3"><strong>Cantidad:</strong> <span th:text="${item.quantity}">1</span></p>
+                                <button class="btn btn-success btn-sm text-uppercase font-weight-bold remove-from-cart"
+                                        th:attr="data-id=${item.id}">Remove from Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+
+        <!-- Resumen del carrito -->
+        <div class="col-lg-4">
+            <div class="card p-4 shadow-sm border-start border-5 border-primary">
+                <h5 class="text-uppercase text-dark font-weight-bold mb-3">CART</h5>
+                <h4 class="text-dark mb-4">TOTAL
+                    <span id="cart-total-price" class="text-primary"
+                          th:text="${#numbers.formatDecimal(totalCart, 1, 2)} + ' \u20AC'">0 &euro;</span>
+                </h4>
+                <a th:href="@{/product}" class="btn btn-success text-uppercase font-weight-bold w-100 py-2">CHECKOUT</a>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+</body>
+</html>

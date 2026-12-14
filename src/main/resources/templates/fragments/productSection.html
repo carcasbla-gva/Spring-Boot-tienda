@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Products Start -->
+<div th:fragment="section(products)" class="container-fluid py-5">
+    <div class="container">
+        <div class="border-start border-5 border-primary ps-5 mb-5" style="max-width: 600px;">
+            <h6 class="text-primary text-uppercase">Products</h6>
+            <h1 class="display-5 text-uppercase mb-0">Products For Your Best Friends</h1>
+        </div>
+        <div class="owl-carousel product-carousel">
+            <th:block th:each="product : ${products}">
+                <div th:replace="~{fragments/productItem :: item(${product})}"></div>
+            </th:block>
+        </div>
+    </div>
+</div>
+<!-- Products End -->
+
+</body>
+</html>

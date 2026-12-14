@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!-- Navbar Start -->
+<nav th:fragment="navigation" class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 py-lg-0 px-3 px-lg-0">
+    <a th:href="@{/}" class="navbar-brand ms-lg-5">
+        <h1 class="m-0 text-uppercase text-dark"><i class="bi bi-shop fs-1 text-primary me-3"></i>Pet Shop</h1>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 align-items-center">
+            <a th:href="@{/}" class="nav-item nav-link" th:classappend="${currentPath == '/'} ? 'active'">Home</a>
+            <a th:href="@{/about}" class="nav-item nav-link" th:classappend="${currentPath == '/about'} ? 'active'">About</a>
+            <a th:href="@{/service}" class="nav-item nav-link" th:classappend="${currentPath == '/service'} ? 'active'">Service</a>
+            <a th:href="@{/product}" class="nav-item nav-link" th:classappend="${currentPath == '/product'} ? 'active'">Product</a>
+
+            <a th:href="@{/cart}" class="nav-item nav-link" th:classappend="${currentPath == '/cart' or currentPath == '/cart/'} ? 'active'">
+                <i class="bi bi-cart"></i> Cart (<span id="cart-total-badge" th:text="${cart.totalItems()}">0</span>)
+            </a>
+
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                <div class="dropdown-menu m-0">
+                    <a th:href="@{/price}" class="dropdown-item">Pricing Plan</a>
+                    <a th:href="@{/team}" class="dropdown-item">The Team</a>
+                    <a th:href="@{/testimonial}" class="dropdown-item">Testimonial</a>
+                    <a th:href="@{/blog}" class="dropdown-item">Blog Grid</a>
+                    <a th:href="@{/detail}" class="dropdown-item">Blog Detail</a>
+                </div>
+            </div>
+
+            <!-- Login / Registro / Perfil -->
+            <th:block sec:authorize="isAuthenticated()">
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"
+                   class="nav-item nav-link text-warning font-weight-bold">Panel Admin</a>
+                <span class="nav-item nav-link text-muted small ms-2">
+                    <i class="bi bi-person-circle"></i> <span sec:authentication="name">usuario</span>
+                </span>
+                <a th:href="@{/logout}" class="nav-item nav-link text-danger ms-1">Logout</a>
+            </th:block>
+
+            <th:block sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}" class="nav-item nav-link" th:classappend="${currentPath == '/login'} ? 'active'">Login</a>
+                <a th:href="@{/register}" class="nav-item nav-link" th:classappend="${currentPath == '/register'} ? 'active'">Register</a>
+            </th:block>
+
+            <a th:href="@{/contact}" class="nav-item nav-link nav-contact bg-primary text-white px-5 ms-lg-3">Contact <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</nav>
+<!-- Navbar End -->
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="item(product)" class="pb-5">
+    <div class="product-item position-relative bg-light d-flex flex-column text-center">
+        <img class="img-fluid mb-4" th:src="@{'/img/' + ${product.photo}}" alt="">
+        <h6 class="text-uppercase" th:text="${product.name}">Product</h6>
+        <h5 class="text-primary mb-0" th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 2)}">$0.00</h5>
+        <div class="btn-action d-flex justify-content-center">
+            <a class="btn btn-primary py-2 px-3 add-to-cart" th:attr="data-id=${product.id}" href="#"><i class="bi bi-cart"></i></a>
+            <a class="btn btn-primary py-2 px-3 open-info-product" th:attr="data-id=${product.id}" href="#"><i class="bi bi-eye"></i></a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

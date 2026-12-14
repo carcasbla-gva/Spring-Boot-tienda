@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Products</title>
+</head>
+<body>
+<main>
+    <div th:replace="~{fragments/productSection :: section(${products})}"></div>
+    <div th:replace="~{fragments/offer :: section}"></div>
+    <div th:replace="~{fragments/pricing :: section}"></div>
+</main>
+</body>
+</html>
