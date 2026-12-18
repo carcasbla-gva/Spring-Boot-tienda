@@ -16,6 +16,7 @@
 
     <div class="section section--tight">
         <div class="container">
+            <div class="alert alert-warning" th:if="${availabilityMessage}" th:text="${availabilityMessage}"></div>
             <div class="cart-grid">
                 <div>
                     <div class="cart-empty" th:classappend="${!#lists.isEmpty(items)} ? 'd-none'">

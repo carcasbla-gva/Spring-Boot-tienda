@@ -26,6 +26,18 @@
 </head>
 <body>
 
+<div id="analytics-consent-banner" class="position-fixed bottom-0 start-0 m-3 p-3 bg-white border rounded shadow"
+     style="z-index:1080;max-width:560px" role="dialog" aria-label="Preferencias de analítica"
+     th:if="${analyticsConsentChosen == null}">
+    <p class="mb-2">Si aceptas, registraremos vistas de productos y acciones de compra para crear recomendaciones y estadísticas. Usamos un identificador aleatorio de sesión, sin guardar tu IP ni correo para este fin.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary btn-sm" data-analytics-consent="true">Aceptar analítica</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-analytics-consent="false">Rechazar</button>
+    </div>
+</div>
+<button id="manage-analytics-consent" type="button" class="btn btn-outline-secondary btn-sm position-fixed bottom-0 start-0 m-3"
+        style="z-index:1070" th:if="${analyticsConsentChosen != null}">Preferencias de privacidad</button>
+
 <!-- Announcement bar -->
 <div class="announce" aria-hidden="true">
     <div class="announce-track">

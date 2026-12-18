@@ -789,6 +789,77 @@ body.nav-locked {
     font-weight: 700;
 }
 
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+
+@keyframes heroImageReveal {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0);
+    }
+}
+
+@keyframes heroBadgePop {
+    0% {
+        opacity: 0;
+        transform: translateY(-18px) scale(.5) rotate(25deg);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.08) rotate(4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(8deg);
+    }
+}
+
+.js .hero-copy.is-visible > .eyebrow {
+    animation: heroRise .6s var(--ease) .04s both;
+}
+
+.js .hero-copy.is-visible .hero-title .line {
+    animation: heroRise .68s var(--ease) both;
+}
+
+.js .hero-copy.is-visible .hero-title .line:nth-child(1) { animation-delay: .12s; }
+.js .hero-copy.is-visible .hero-title .line:nth-child(2) { animation-delay: .22s; }
+.js .hero-copy.is-visible .hero-title .line:nth-child(3) { animation-delay: .32s; }
+
+.js .hero-copy.is-visible > .hero-lead {
+    animation: heroRise .65s var(--ease) .4s both;
+}
+
+.js .hero-copy.is-visible > .hero-actions {
+    animation: heroRise .65s var(--ease) .5s both;
+}
+
+.js .hero-copy.is-visible > .hero-stats {
+    animation: heroRise .65s var(--ease) .6s both;
+}
+
+.js .hero-visual.is-visible img {
+    animation: heroImageReveal .9s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+
+.js .hero-visual.is-visible .hero-badge {
+    animation: heroBadgePop .65s var(--ease) .55s both;
+}
+
 .hero-stats {
     display: flex;
     flex-wrap: wrap;
@@ -1098,6 +1169,110 @@ body.nav-locked {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: clamp(1rem, 2vw, 1.6rem);
+}
+
+.catalog-filter-section {
+    padding: 2rem 0 0;
+}
+
+.catalog-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.4fr) repeat(2, minmax(130px, 1fr)) auto auto;
+    align-items: end;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+}
+
+.catalog-filter-field {
+    display: grid;
+    gap: .45rem;
+}
+
+.catalog-filter-field label {
+    color: var(--ink-soft);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.catalog-filter-field select,
+.catalog-filter-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: .65rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+}
+
+.catalog-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.catalog-filter-checkbox {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    color: var(--ink-soft);
+    font-size: .82rem;
+    white-space: nowrap;
+}
+
+.catalog-filter-checkbox input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--accent-2);
+}
+
+.catalog-filter-error,
+.catalog-empty {
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+.catalog-filter-error {
+    grid-column: 1 / -1;
+    color: #a33b2d;
+}
+
+@media (max-width: 991.98px) {
+    .catalog-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalog-filter-field:first-child,
+    .catalog-filter-checkbox,
+    .catalog-filter-actions,
+    .catalog-filter-error {
+        grid-column: 1 / -1;
+    }
+
+    .catalog-filter-actions .btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+.product-unavailable {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: .7rem .5rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .64rem;
+    letter-spacing: .06em;
+    text-align: center;
+    text-transform: uppercase;
 }
 
 .product-card {
@@ -2566,5 +2741,15 @@ textarea.form-control:focus {
         opacity: 1;
         transform: none;
         transition: none;
+    }
+
+    .hero .hero-copy > .eyebrow,
+    .hero .hero-title .line,
+    .hero .hero-copy > .hero-lead,
+    .hero .hero-copy > .hero-actions,
+    .hero .hero-copy > .hero-stats,
+    .hero .hero-visual img,
+    .hero .hero-visual .hero-badge {
+        animation: none !important;
     }
 }

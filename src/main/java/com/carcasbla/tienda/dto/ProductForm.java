@@ -16,6 +16,11 @@ public class ProductForm {
     @DecimalMin(value = "0.0", message = "El precio no puede ser negativo")
     private Double price;
 
+    @NotBlank(message = "La categoría es obligatoria")
+    private String category;
+
+    private boolean available = true;
+
     private MultipartFile photo;
 
     /** Nombre de la imagen actual (solo en edicion). */
@@ -43,6 +48,22 @@ public class ProductForm {
 
     public void setPrice(Double price) {
         this.price = price;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
 
     public MultipartFile getPhoto() {

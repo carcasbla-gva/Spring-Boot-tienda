@@ -14,6 +14,9 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @EntityGraph(attributePaths = {"items", "user"})
     List<Order> findAllByOrderByCreatedAtDesc();
 
+    @EntityGraph(attributePaths = "items")
+    List<Order> findAllWithItemsByOrderByCreatedAtDesc();
+
     @Query("SELECT o.user.id, COUNT(o) FROM Order o WHERE o.user IS NOT NULL GROUP BY o.user.id")
     List<Object[]> countOrdersGroupedByUserId();
 

@@ -29,6 +29,32 @@
         }
     }
 
+    $(document).on("click", "[data-analytics-consent]", function () {
+        const accepted = $(this).attr("data-analytics-consent");
+        const params = new URLSearchParams();
+        params.append("accepted", accepted);
+
+        fetch("/api/analytics/consent", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: params.toString()
+        })
+            .then(response => {
+                if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+                $("#analytics-consent-banner").remove();
+            })
+            .catch(error => console.error("Error al guardar las preferencias:", error));
+    });
+
+    $(document).on("click", "#manage-analytics-consent", function () {
+        fetch("/api/analytics/consent/reset", { method: "POST" })
+            .then(response => {
+                if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+                window.location.reload();
+            })
+            .catch(error => console.error("Error al abrir las preferencias:", error));
+    });
+
     const infoProduct = $("#infoProduct");
 
     $(document).on("click", "a.open-info-product", function (event) {

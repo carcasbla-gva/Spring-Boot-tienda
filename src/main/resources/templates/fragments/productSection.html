@@ -17,7 +17,8 @@
             </div>
         </div>
 
-        <div class="product-grid">
+        <p class="catalog-empty" th:if="${#lists.isEmpty(products)}">No hay productos con esos filtros. Prueba a cambiar la categoría o el rango de precio.</p>
+        <div class="product-grid" th:unless="${#lists.isEmpty(products)}">
             <th:block th:each="product : ${products}">
                 <div th:replace="~{fragments/productItem :: item(${product})}"></div>
             </th:block>

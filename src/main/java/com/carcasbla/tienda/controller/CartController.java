@@ -1,13 +1,16 @@
 package com.carcasbla.tienda.controller;
 
 import com.carcasbla.tienda.dto.CartItem;
+import com.carcasbla.tienda.model.AnalyticsEventType;
 import com.carcasbla.tienda.model.Order;
 import com.carcasbla.tienda.model.OrderItem;
 import com.carcasbla.tienda.model.Product;
 import com.carcasbla.tienda.repository.OrderRepository;
 import com.carcasbla.tienda.repository.UserRepository;
+import com.carcasbla.tienda.service.AnalyticsTrackingService;
 import com.carcasbla.tienda.service.CartService;
 import com.carcasbla.tienda.service.ProductService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -39,33 +42,45 @@ public class CartController {
     private final CartService cartService;
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
+    private final AnalyticsTrackingService analyticsTrackingService;
 
     public CartController(ProductService productService,
                           CartService cartService,
                           OrderRepository orderRepository,
-                          UserRepository userRepository) {
+                          UserRepository userRepository,
+                          AnalyticsTrackingService analyticsTrackingService) {
         this.productService = productService;
         this.cartService = cartService;
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
+        this.analyticsTrackingService = analyticsTrackingService;
     }
 
     @GetMapping({"", "/"})
-    public String index(Model model) {
+    public String index(Model model, @RequestParam(defaultValue = "false") boolean unavailable) {
+        boolean removedUnavailable = removeUnavailableCartItems();
         List<CartItem> items = buildCartItems();
         double totalCart = calculateSubtotal(items);
 
         model.addAttribute("items", items);
         model.addAttribute("totalCart", totalCart);
+        model.addAttribute("availabilityMessage", unavailable || removedUnavailable
+                ? "Hemos retirado del carrito los productos que ya no están disponibles."
+                : null);
         return "cart";
     }
 
     @GetMapping("/checkout")
-    public String checkout(Principal principal, Model model) {
+    public String checkout(Principal principal, Model model, HttpServletRequest request) {
+        if (removeUnavailableCartItems()) {
+            return "redirect:/cart?unavailable=true";
+        }
         List<CartItem> items = buildCartItems();
         if (items.isEmpty()) {
             return "redirect:/cart";
         }
+
+        analyticsTrackingService.record(request, AnalyticsEventType.CHECKOUT_STARTED, null);
 
         double subtotal = calculateSubtotal(items);
         double shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0.0 : STANDARD_SHIPPING_COST;
@@ -85,7 +100,11 @@ public class CartController {
                                   @RequestParam String city,
                                   @RequestParam String postalCode,
                                   @RequestParam(defaultValue = "card") String paymentMethod,
-                                  Model model) {
+                                  Model model,
+                                  HttpServletRequest request) {
+        if (removeUnavailableCartItems()) {
+            return "redirect:/cart?unavailable=true";
+        }
         List<CartItem> items = buildCartItems();
         if (items.isEmpty()) {
             return "redirect:/cart";
@@ -113,6 +132,9 @@ public class CartController {
             order.addItem(new OrderItem(item.id(), item.name(), item.price(), item.quantity()));
         }
         orderRepository.save(order);
+        for (CartItem item : items) {
+            analyticsTrackingService.record(request, AnalyticsEventType.PURCHASE, item.id());
+        }
 
         cartService.clear();
 
@@ -131,13 +153,19 @@ public class CartController {
     @PostMapping("/add")
     @ResponseBody
     public ResponseEntity<Map<String, Object>> add(@RequestParam(required = false) Long id,
-                                                   @RequestParam(defaultValue = "1") int quantity) {
+                                                   @RequestParam(defaultValue = "1") int quantity,
+                                                   HttpServletRequest request) {
         Product product = productService.getProduct(id).orElse(null);
         if (product == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of());
         }
+        if (!product.isAvailable()) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "El producto ya no está disponible"));
+        }
 
         cartService.add(id, quantity);
+        analyticsTrackingService.record(request, AnalyticsEventType.ADD_TO_CART, product.getId());
         int currentQuantity = cartService.getCart().getOrDefault(id, 0);
 
         Map<String, Object> data = productService.toCartItem(product, currentQuantity);
@@ -180,6 +208,17 @@ public class CartController {
                     product.getPrice(), entry.getValue()));
         }
         return items;
+    }
+
+    private boolean removeUnavailableCartItems() {
+        boolean removed = false;
+        for (Product product : productService.getFromCart()) {
+            if (!product.isAvailable()) {
+                cartService.delete(product.getId());
+                removed = true;
+            }
+        }
+        return removed;
     }
 
     private double calculateSubtotal(List<CartItem> items) {

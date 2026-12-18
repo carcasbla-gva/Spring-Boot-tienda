@@ -27,4 +27,13 @@ public class GlobalModelAdvice {
     public String currentPath(HttpServletRequest request) {
         return request.getRequestURI();
     }
+
+    @ModelAttribute("analyticsConsentChosen")
+    public Boolean analyticsConsentChosen(HttpServletRequest request) {
+        if (request.getSession(false) == null) {
+            return null;
+        }
+        Object consent = request.getSession(false).getAttribute("analyticsConsent");
+        return consent instanceof Boolean ? (Boolean) consent : null;
+    }
 }

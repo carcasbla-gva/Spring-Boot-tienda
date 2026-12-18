@@ -32,6 +32,21 @@
         </div>
 
         <div class="mb-3">
+            <label for="category" class="form-label">Categoría</label>
+            <select th:field="*{category}" id="category" class="form-select"
+                    th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'">
+                <option value="">Selecciona una categoría</option>
+                <option th:each="category : ${categories}" th:value="${category}" th:text="${category}">Categoría</option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" th:field="*{available}" id="available" class="form-check-input">
+            <label for="available" class="form-check-label">Disponible para la venta</label>
+        </div>
+
+        <div class="mb-3">
             <label for="photo" class="form-label">Imagen</label>
             <input type="file" th:field="*{photo}" id="photo" class="form-control" accept="image/*"
                    th:classappend="${#fields.hasErrors('photo')} ? 'is-invalid'">

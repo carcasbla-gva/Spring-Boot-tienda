@@ -1,6 +1,7 @@
 package com.carcasbla.tienda.config;
 
 import com.carcasbla.tienda.model.Product;
+import com.carcasbla.tienda.model.ProductCategory;
 import com.carcasbla.tienda.model.Team;
 import com.carcasbla.tienda.model.User;
 import com.carcasbla.tienda.repository.ProductRepository;
@@ -46,17 +47,21 @@ public class DataSeeder implements CommandLineRunner {
 
     private void seedProducts() {
         if (productRepository.count() > 0) {
+            List<Product> productsWithoutCategory = productRepository.findAllByCategoryIsNull();
+            productsWithoutCategory.forEach(product -> product.setCategory(
+                    ProductCategory.forProductName(product.getName()).getLabel()));
+            productRepository.saveAll(productsWithoutCategory);
             return;
         }
         productRepository.saveAll(List.of(
-                new Product("Alimento Premium para Perros", "product-1.png", 24.90),
-                new Product("Snacks Naturales", "product-2.png", 9.50),
-                new Product("Juguete Interactivo", "product-3.png", 14.75),
-                new Product("Cama Confort", "product-4.png", 39.99),
-                new Product("Comida para Gatos", "product-1.png", 19.95),
-                new Product("Correa Antitirones", "product-2.png", 12.30),
-                new Product("Rascador para Gatos", "product-3.png", 27.60),
-                new Product("Transportin de Viaje", "product-4.png", 34.50)
+                new Product("Alimento Premium para Perros", "product-1.png", 24.90, ProductCategory.DOGS),
+                new Product("Snacks Naturales", "product-2.png", 9.50, ProductCategory.FOOD),
+                new Product("Juguete Interactivo", "product-3.png", 14.75, ProductCategory.TOYS),
+                new Product("Cama Confort", "product-4.png", 39.99, ProductCategory.REST),
+                new Product("Comida para Gatos", "product-1.png", 19.95, ProductCategory.CATS),
+                new Product("Correa Antitirones", "product-2.png", 12.30, ProductCategory.WALK),
+                new Product("Rascador para Gatos", "product-3.png", 27.60, ProductCategory.CATS),
+                new Product("Transportin de Viaje", "product-4.png", 34.50, ProductCategory.TRAVEL)
         ));
         log.info("Productos de ejemplo cargados");
     }

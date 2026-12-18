@@ -13,7 +13,9 @@
             <p>Alimentación, grooming y accesorios seleccionados para que tu mascota viva a su mejor nivel.</p>
         </div>
     </div>
+    <div th:replace="~{fragments/productFilters :: filters}"></div>
     <div th:replace="~{fragments/productSection :: section(${products})}"></div>
+    <div th:replace="~{fragments/recommendationSection :: section(${recommendedProducts})}"></div>
     <div th:replace="~{fragments/offer :: section}"></div>
     <div th:replace="~{fragments/pricing :: section}"></div>
 </main>

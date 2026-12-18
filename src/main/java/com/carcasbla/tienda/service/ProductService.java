@@ -1,6 +1,7 @@
 package com.carcasbla.tienda.service;
 
 import com.carcasbla.tienda.model.Product;
+import com.carcasbla.tienda.model.ProductCategory;
 import com.carcasbla.tienda.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +25,23 @@ public class ProductService {
         return repository.findAllByOrderByIdAsc();
     }
 
+    public List<Product> getProducts(String category, Double minPrice, Double maxPrice) {
+        return getProducts(category, minPrice, maxPrice, false);
+    }
+
+    public List<Product> getProducts(String category, Double minPrice, Double maxPrice, boolean availableOnly) {
+        return getProducts().stream()
+                .filter(product -> category == null || category.isBlank() || category.equals(product.getCategory()))
+                .filter(product -> minPrice == null || product.getPrice() >= minPrice)
+                .filter(product -> maxPrice == null || product.getPrice() <= maxPrice)
+                .filter(product -> !availableOnly || product.isAvailable())
+                .toList();
+    }
+
+    public List<String> getCategories() {
+        return ProductCategory.labels();
+    }
+
     public Optional<Product> getProduct(Long id) {
         if (id == null) {
             return Optional.empty();
@@ -38,6 +56,8 @@ public class ProductService {
         data.put("name", product.getName());
         data.put("price", product.getPrice());
         data.put("photo", product.getPhoto());
+        data.put("category", product.getCategory());
+        data.put("available", product.isAvailable());
         return data;
     }
 

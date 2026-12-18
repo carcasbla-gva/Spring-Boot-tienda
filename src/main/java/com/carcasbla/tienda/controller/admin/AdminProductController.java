@@ -2,6 +2,7 @@ package com.carcasbla.tienda.controller.admin;
 
 import com.carcasbla.tienda.dto.ProductForm;
 import com.carcasbla.tienda.model.Product;
+import com.carcasbla.tienda.model.ProductCategory;
 import com.carcasbla.tienda.repository.ProductRepository;
 import com.carcasbla.tienda.service.ImageStorageService;
 import jakarta.validation.Valid;
@@ -39,6 +40,7 @@ public class AdminProductController {
     public String create(Model model) {
         model.addAttribute("form", new ProductForm());
         model.addAttribute("isEdit", false);
+        model.addAttribute("categories", ProductCategory.labels());
         return "admin/product-form";
     }
 
@@ -51,10 +53,13 @@ public class AdminProductController {
         form.setId(product.getId());
         form.setName(product.getName());
         form.setPrice(product.getPrice());
+        form.setCategory(product.getCategory());
+        form.setAvailable(product.isAvailable());
         form.setCurrentPhoto(product.getPhoto());
 
         model.addAttribute("form", form);
         model.addAttribute("isEdit", true);
+        model.addAttribute("categories", ProductCategory.labels());
         return "admin/product-form";
     }
 
@@ -65,6 +70,11 @@ public class AdminProductController {
                        RedirectAttributes redirectAttributes) {
 
         model.addAttribute("isEdit", form.getId() != null);
+        model.addAttribute("categories", ProductCategory.labels());
+
+        if (!ProductCategory.containsLabel(form.getCategory())) {
+            binding.rejectValue("category", "invalid", "Selecciona una categoría válida");
+        }
 
         boolean noNewImage = form.getPhoto() == null || form.getPhoto().isEmpty();
         if (noNewImage && form.getId() == null) {
@@ -100,6 +110,8 @@ public class AdminProductController {
 
         product.setName(form.getName().trim());
         product.setPrice(form.getPrice());
+        product.setCategory(form.getCategory());
+        product.setAvailable(form.isAvailable());
         productRepository.save(product);
 
         redirectAttributes.addFlashAttribute("message", "Producto guardado correctamente");

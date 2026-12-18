@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
 @Entity
@@ -24,6 +26,11 @@ public class Product {
     @Column(nullable = false)
     private double price;
 
+    @Column(length = 40)
+    private String category = ProductCategory.OTHER.getLabel();
+
+    private Boolean available = true;
+
     public Product() {
     }
 
@@ -31,6 +38,11 @@ public class Product {
         this.name = name;
         this.photo = photo;
         this.price = price;
+    }
+
+    public Product(String name, String photo, double price, ProductCategory category) {
+        this(name, photo, price);
+        this.category = category.getLabel();
     }
 
     public Long getId() {
@@ -63,5 +75,32 @@ public class Product {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public String getCategory() {
+        return category == null || category.isBlank() ? ProductCategory.OTHER.getLabel() : category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public boolean isAvailable() {
+        return available == null || available;
+    }
+
+    public void setAvailable(Boolean available) {
+        this.available = available;
+    }
+
+    @PrePersist
+    @PreUpdate
+    private void ensureCategory() {
+        if (category == null || category.isBlank()) {
+            category = ProductCategory.OTHER.getLabel();
+        }
+        if (available == null) {
+            available = true;
+        }
     }
 }

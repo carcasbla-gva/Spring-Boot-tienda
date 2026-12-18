@@ -24,6 +24,8 @@
                 <th>ID</th>
                 <th>Imagen</th>
                 <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Disponibilidad</th>
                 <th>Precio</th>
                 <th class="text-end">Acciones</th>
             </tr>
@@ -36,6 +38,8 @@
                          style="width:56px;height:56px;object-fit:cover;" class="rounded border">
                 </td>
                 <td class="fw-semibold" th:text="${product.name}">Producto</td>
+                <td th:text="${product.category}">Otros</td>
+                <td th:text="${product.available} ? 'Disponible' : 'No disponible'">Disponible</td>
                 <td th:text="${#numbers.formatDecimal(product.price, 1, 2)} + ' \u20AC'">0</td>
                 <td class="text-end">
                     <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/products/{id}/edit(id=${product.id})}">
@@ -50,7 +54,7 @@
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(products)}">
-                <td colspan="5" class="text-center text-muted py-5">No hay productos todavía.</td>
+                <td colspan="7" class="text-center text-muted py-5">No hay productos todavía.</td>
             </tr>
             </tbody>
         </table>

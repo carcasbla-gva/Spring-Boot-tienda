@@ -5,7 +5,7 @@
 <article th:fragment="item(product)" class="product-card reveal">
     <a class="product-media open-info-product" th:attr="data-id=${product.id}" href="#" aria-label="Ver producto">
         <img th:src="@{'/img/' + ${product.photo}}" th:alt="${product.name}" loading="lazy">
-        <span class="product-tag">New</span>
+        <span class="product-tag" th:text="${product.category}">Categoría</span>
     </a>
 
     <div class="product-info">
@@ -14,9 +14,12 @@
     </div>
 
     <div class="product-actions">
-        <a class="btn btn-primary add-to-cart" th:attr="data-id=${product.id}" href="#">
-            <i class="bi bi-bag-plus"></i> Add to cart
+        <a class="btn btn-primary add-to-cart" th:if="${product.available}" th:attr="data-id=${product.id}" href="#">
+            <i class="bi bi-bag-plus"></i> Añadir
         </a>
+        <span class="product-unavailable" th:unless="${product.available}">
+            No disponible
+        </span>
         <a class="btn btn-ghost btn-icon open-info-product" th:attr="data-id=${product.id}" href="#"
            aria-label="Vista rápida">
             <i class="bi bi-eye"></i>

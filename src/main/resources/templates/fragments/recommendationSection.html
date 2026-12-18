@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<section th:fragment="section(products)" class="section products-section" th:if="${!#lists.isEmpty(products)}">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-head__copy">
+                <span class="eyebrow">Selección para ti</span>
+                <h2 class="display">Puede interesarte</h2>
+                <p>Combinamos productos populares y compras relacionadas; si aceptas analítica, también tenemos en cuenta tus interacciones recientes.</p>
+            </div>
+        </div>
+        <div class="product-grid">
+            <th:block th:each="product : ${products}">
+                <div th:replace="~{fragments/productItem :: item(${product})}"></div>
+            </th:block>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

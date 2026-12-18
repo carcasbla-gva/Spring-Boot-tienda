@@ -1,9 +1,14 @@
 package com.carcasbla.tienda;
 
+import com.carcasbla.tienda.model.AnalyticsEvent;
+import com.carcasbla.tienda.model.AnalyticsEventType;
 import com.carcasbla.tienda.model.Order;
 import com.carcasbla.tienda.model.OrderStatus;
+import com.carcasbla.tienda.model.Product;
 import com.carcasbla.tienda.model.User;
+import com.carcasbla.tienda.repository.AnalyticsEventRepository;
 import com.carcasbla.tienda.repository.OrderRepository;
+import com.carcasbla.tienda.repository.ProductRepository;
 import com.carcasbla.tienda.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +16,8 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
@@ -36,7 +43,13 @@ class WebSmokeTest {
     private OrderRepository orderRepository;
 
     @Autowired
+    private ProductRepository productRepository;
+
+    @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private AnalyticsEventRepository analyticsEventRepository;
 
     @Test
     void homeLoadsWithProductsAndTeam() throws Exception {
@@ -44,6 +57,8 @@ class WebSmokeTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Pet Shop")))
                 .andExpect(content().string(containsString("Alimento Premium para Perros")))
+                .andExpect(content().string(containsString("Aceptar analítica")))
+                .andExpect(content().string(containsString("Puede interesarte")))
                 .andExpect(content().string(containsString("Laura Gomez")));
     }
 
@@ -51,7 +66,76 @@ class WebSmokeTest {
     void productPageLoads() throws Exception {
         mockMvc.perform(get("/product"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Products For Your Best Friends")));
+                .andExpect(content().string(containsString("Products For Your Best Friends")))
+                .andExpect(content().string(containsString("Solo disponibles")));
+    }
+
+    @Test
+    void productPageFiltersByCategoryAndPriceRange() throws Exception {
+        var result = mockMvc.perform(get("/product")
+                        .param("category", "Gatos")
+                        .param("minPrice", "20")
+                        .param("maxPrice", "30"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        @SuppressWarnings("unchecked")
+        List<Product> products = (List<Product>) result.getModelAndView().getModel().get("products");
+        assertThat(products).extracting(Product::getName).containsExactly("Rascador para Gatos");
+    }
+
+    @Test
+    void adminProductFormShowsCategoryOptions() throws Exception {
+        mockMvc.perform(get("/admin/products/new").with(user("admin@tienda.com").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Categoría")))
+                .andExpect(content().string(containsString("Disponible para la venta")))
+                .andExpect(content().string(containsString("value=\"Gatos\"")))
+                .andExpect(content().string(containsString("value=\"Otros\"")));
+    }
+
+    @Test
+    void unavailableProductsCanBeFilteredAndAreRemovedFromCartBeforeCheckout() throws Exception {
+        Product product = productRepository.findById(1L).orElseThrow();
+        MockHttpSession session = new MockHttpSession();
+        mockMvc.perform(post("/cart/add").session(session).param("id", "1"))
+                .andExpect(status().isCreated());
+
+        try {
+            product.setAvailable(false);
+            productRepository.saveAndFlush(product);
+
+            var result = mockMvc.perform(get("/product").param("availableOnly", "true"))
+                    .andExpect(status().isOk())
+                    .andReturn();
+            @SuppressWarnings("unchecked")
+            List<Product> products = (List<Product>) result.getModelAndView().getModel().get("products");
+            assertThat(products).extracting(Product::getId).doesNotContain(1L);
+
+            mockMvc.perform(post("/cart/add").session(new MockHttpSession()).param("id", "1"))
+                    .andExpect(status().isConflict());
+            mockMvc.perform(get("/cart/checkout").session(session))
+                    .andExpect(status().is3xxRedirection())
+                    .andExpect(redirectedUrl("/cart?unavailable=true"));
+            mockMvc.perform(get("/cart?unavailable=true").session(session))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(containsString("retirado del carrito")));
+        } finally {
+            product.setAvailable(true);
+            productRepository.saveAndFlush(product);
+        }
+    }
+
+    @Test
+    void productPageShowsErrorForInvertedPriceRange() throws Exception {
+        var result = mockMvc.perform(get("/product").param("minPrice", "30").param("maxPrice", "10"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("El precio mínimo no puede superar al máximo.")))
+                .andReturn();
+
+        @SuppressWarnings("unchecked")
+        List<Product> products = (List<Product>) result.getModelAndView().getModel().get("products");
+        assertThat(products).isEmpty();
     }
 
     @Test
@@ -60,7 +144,9 @@ class WebSmokeTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("Alimento Premium para Perros"))
-                .andExpect(jsonPath("$.photo").value("product-1.png"));
+                .andExpect(jsonPath("$.photo").value("product-1.png"))
+                .andExpect(jsonPath("$.category").value("Perros"))
+                .andExpect(jsonPath("$.available").value(true));
     }
 
     @Test
@@ -116,6 +202,60 @@ class WebSmokeTest {
         mockMvc.perform(get("/cart/checkout").session(session))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/cart"));
+    }
+
+    @Test
+    void analyticsRequiresConsentTracksFunnelAndStopsAfterRevocation() throws Exception {
+        MockHttpSession session = new MockHttpSession();
+        long initialEvents = analyticsEventRepository.count();
+
+        mockMvc.perform(get("/api/productos/1").session(session))
+                .andExpect(status().isOk());
+        assertThat(analyticsEventRepository.count()).isEqualTo(initialEvents);
+
+        mockMvc.perform(post("/api/analytics/consent").session(session).param("accepted", "true"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accepted").value(true));
+        mockMvc.perform(get("/api/productos/1").session(session))
+                .andExpect(status().isOk());
+        mockMvc.perform(post("/cart/add").session(session).param("id", "1").param("quantity", "1"))
+                .andExpect(status().isCreated());
+        mockMvc.perform(get("/cart/checkout").session(session))
+                .andExpect(status().isOk());
+        mockMvc.perform(post("/cart/checkout").session(session)
+                        .param("name", "Cliente de prueba")
+                        .param("email", "analytics@example.com")
+                        .param("address", "Calle 1")
+                        .param("city", "Madrid")
+                        .param("postalCode", "28001"))
+                .andExpect(status().isOk());
+
+        String sessionKey = (String) session.getAttribute("analyticsSessionKey");
+        assertThat(sessionKey).isNotBlank();
+        List<AnalyticsEventType> eventTypes = analyticsEventRepository.findAll().stream()
+                .filter(event -> sessionKey.equals(event.getSessionKey()))
+                .map(AnalyticsEvent::getEventType)
+                .toList();
+        assertThat(eventTypes).contains(AnalyticsEventType.PRODUCT_VIEW, AnalyticsEventType.ADD_TO_CART,
+                AnalyticsEventType.CHECKOUT_STARTED, AnalyticsEventType.PURCHASE);
+
+        mockMvc.perform(get("/admin").with(user("admin@tienda.com").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Recorrido de compra")))
+                .andExpect(content().string(containsString("Conversión registrada")));
+
+        long eventsBeforeRevocation = analyticsEventRepository.count();
+        mockMvc.perform(post("/api/analytics/consent").session(session).param("accepted", "false"))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/productos/1").session(session))
+                .andExpect(status().isOk());
+        assertThat(analyticsEventRepository.count()).isEqualTo(eventsBeforeRevocation);
+
+        mockMvc.perform(post("/api/analytics/consent/reset").session(session))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/").session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Aceptar analítica")));
     }
 
     @Test
